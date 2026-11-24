@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { MotionReveal } from "@/animations/motion";
 import { useMemo, useState } from "react";
 import { useGraph, usePassage, useSearchPassages } from "@/api/hooks";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
@@ -49,7 +49,7 @@ function GraphPage() {
   if (!q.data?.documents.length)
     return (
       <div className="workbench-page">
-        <h1>Graph</h1>
+        <h1 data-motion="heading">Graph</h1>
         <WorkspaceEmpty title="No document graph yet" />
       </div>
     );
@@ -134,14 +134,11 @@ function GraphPage() {
           </div>
         </section>
         <aside className="graph-inspector overflow-y-auto border-l border-hairline bg-card p-5">
-          <p className="eyebrow mb-4">Inspector</p>
+          <p className="eyebrow mb-4" data-motion="heading">
+            Inspector
+          </p>
           {selected ? (
-            <motion.div
-              key={selected.id}
-              {...(selected.node ? { layoutId: `node-${selected.id}` } : {})}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
+            <MotionReveal key={selected.id} motionKey={selected.id}>
               <h2 className="mb-4 break-all text-lg">{selected.title}</h2>
               {selected.relationship && <RelationshipPanel id={selected.id} />}
               {search.isPending && <div className="skeleton h-20" />}
@@ -160,7 +157,7 @@ function GraphPage() {
               {!selected.passages.length && !search.isPending && (
                 <p className="text-sm text-muted-foreground">No extracted passages attached.</p>
               )}
-            </motion.div>
+            </MotionReveal>
           ) : (
             <p className="text-sm text-muted-foreground">No selection</p>
           )}

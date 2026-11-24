@@ -1,0 +1,1372 @@
+{
+  "slideCount": 24,
+  "masters": [
+    {
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": ""
+    }
+  ],
+  "layouts": [
+    {
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "11/12/2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "Title Slide",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "subtitle",
+          "type": "subtitle",
+          "text": "Click to edit Master subtitle style"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout3.xml",
+      "name": "Section Header",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout4.xml",
+      "name": "Two Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "content placeholder 3",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout5.xml",
+      "name": "Comparison",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "Text Placeholder 2",
+          "type": "body",
+          "text": "Click to edit Master text styles"
+        },
+        {
+          "name": "content placeholder 3",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "Text Placeholder 4",
+          "type": "body",
+          "text": "Click to edit Master text styles"
+        },
+        {
+          "name": "content placeholder 5",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout6.xml",
+      "name": "Title Only",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout7.xml",
+      "name": "Blank",
+      "placeholders": [
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout8.xml",
+      "name": "Content with Caption",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout9.xml",
+      "name": "Picture with Caption",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "picture",
+          "type": "picture",
+          "text": "Click icon to add picture"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout10.xml",
+      "name": "Title and Vertical Text",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout11.xml",
+      "name": "Vertical Title and Text",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    },
+    {
+      "id": "/ppt/slideLayouts/slideLayout12.xml",
+      "name": "Agenda",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": "Sample footer text"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "20XX"
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "index": 0,
+      "id": "y90nupkv",
+      "layout": "Agenda",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Click to edit Master title style"
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "Picture Placeholder 10",
+          "type": "picture",
+          "text": ""
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": "Sample footer text"
+        },
+        {
+          "name": "Text Placeholder 22",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "20XX"
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "Text Placeholder 2",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "hwbqtkby",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Table of Contents"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": "Abstract\nIntroduction\nProblem Statement\nObjective\nScope of Project\nLiterature Survey\nRelated Work\nTechnology\nProposed Methodology\nAdvantages and Limitations\nProposed Architecture \nDiagram\nImplementation\nProject Timeline\nConclusion\nPO/PSO & SDGs Mapped"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "ofy9wn61",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Abstract"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "jyx0ra1s",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Introduction"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "i107q5of",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Problem Statement"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "x8f69ofe",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Objective"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "gnmp4jqx",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Scope of Project"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "fu1gfa1s",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Literature Survey"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "udsvah03",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Related Work"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "m90b6t0r",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Technology"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "jetc3ut0",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Methodology"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "8f2psfyx",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Advantages & Limitations"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "hgzapcr6",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Architecture"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "6lsnupw7",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "USE CASE DIAGRAM"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": ""
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "vaxsvy10",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "SEQUENCE DIAGRAM"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": ""
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "gny5sjyp",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "CLASS DIAGRAM"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "14bup87q",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "ACTIVITY DIAGRAM"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "y5wne50z",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "PROCEDURE/ALGORITHM"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "nid43ytk",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "IMPLEMENTATION"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "id": "zyxsni5k",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "IMPLEMENTATION"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "id": "m1wvqtk3",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "RESULTS"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "id": "5onypobq",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "Project Timeline"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "id": "c7uhcr6t",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "CONCLUSION"
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "id": "7qto7e10",
+      "layout": "Title and Content",
+      "placeholders": [
+        {
+          "name": "title",
+          "type": "title",
+          "text": "PO/PSO & SDGs MAPPED"
+        },
+        {
+          "name": "content placeholder 7",
+          "text": ""
+        },
+        {
+          "name": "content placeholder 2",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        },
+        {
+          "name": "dateTime",
+          "type": "dateTime",
+          "text": "12-11-2026"
+        },
+        {
+          "name": "footer",
+          "type": "footer",
+          "text": ""
+        },
+        {
+          "name": "slideNumber",
+          "type": "slideNumber",
+          "text": "‹#›"
+        },
+        {
+          "name": "body",
+          "type": "body",
+          "text": "Click to edit Master text styles\nSecond level\nThird level\nFourth level\nFifth level"
+        }
+      ]
+    }
+  ]
+}

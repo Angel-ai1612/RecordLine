@@ -4,9 +4,9 @@
 
 ## Scope
 
-Build a local, single-user evidence analysis service behind the existing React client. RECORDLINE accepts PDF, DOCX, XLSX, PNG, JPEG, and image-only PDF files; preserves exact source passages; computes document relationships, potential inconsistencies, and timeline events; and answers questions only from stored evidence. It binds to `127.0.0.1`, makes no runtime network or LLM calls, and keeps the frontend API contract unchanged.
+Build a local, single-user evidence analysis service behind the existing React client. RECORDLINE accepts PDF, DOCX, XLSX, PNG, JPEG, and image-only PDF files; preserves exact source passages; computes document relationships, potential inconsistencies, and timeline events; and answers questions only from stored evidence. It binds to `127.0.0.1` and keeps the frontend API contract unchanged. Runtime is local by default; an explicit backend-only Gemini test configuration adds one narrow outbound path for generic cited Ask synthesis.
 
-Not in this build: authentication, multi-user authorization, cloud deployment, outbound AI services, email import, or a claim of general model accuracy. `.txt` and `.eml` are explicitly unsupported uploads.
+Not in this build: authentication, multi-user authorization, cloud deployment, unrestricted/general-purpose AI chat, email import, or a claim of general model accuracy. `.txt` and `.eml` are explicitly unsupported uploads.
 
 ## Stack and layout
 
@@ -15,6 +15,7 @@ Not in this build: authentication, multi-user authorization, cloud deployment, o
 - PyMuPDF, `python-docx`, and `openpyxl`: source-aware extraction for supported document formats.
 - Pillow plus an `OcrEngine` interface: preprocessing and optional RapidOCR/ONNX implementation; unavailable OCR produces a readable per-document failure/warning rather than affecting other files.
 - Rules and scikit-learn TF-IDF cosine similarity as the required offline baseline. Optional locally installed spaCy and FastEmbed/ONNX adapters are capability-detected; no model downloads at runtime.
+- A small server-side HTTP adapter may call the fixed Google Gemini host with `gemini-3.5-flash-lite` when `GEMINI_API_KEY` is explicitly configured. It has no tools or search grounding and never runs during extraction, analysis, deterministic field answers, or tests.
 - FastAPI `BackgroundTasks` plus a bounded worker executor: sufficient for this local single-process product. The database remains the source of truth for status. A durable job queue is a later production concern.
 
 ```text
@@ -116,7 +117,7 @@ A fully evidenced status transition is not a conflict: a later passage must expl
 
 Events are sentences/rows with explicit dates and stored source passages. `eventDate` is the mentioned date; `fileDate` is metadata creation date or filesystem mtime, and sorting uses `(eventDate, documentId, passage ordinal)` for determinism.
 
-Search ranks workspace-scoped passages by canonical field match, exact project/entity terms, lexical TF-IDF, and optional local semantic similarity. Ask uses the same retriever, gathers all values for a detected canonical field in the relevant relationship cluster, and renders a deterministic extractive answer with `[1]` citations in citation-array order. Differing values are all listed with document/status and an `ambiguityNote`; missing evidence is stated plainly. No generative model invents prose or facts.
+Search ranks workspace-scoped passages by canonical field match, exact project/entity terms, lexical TF-IDF, and optional local semantic similarity. Ask first gathers all values for a detected budget/deadline field in the relevant relationship cluster and renders the existing deterministic extractive answer with `[1]` citations in citation-array order. Differing values are all listed with document/status and an `ambiguityNote`; missing evidence is stated plainly. For other questions with retrieved evidence, the optional Gemini adapter may synthesize concise prose from the question and up to three bounded excerpts. The server validates and owns every citation; provider, quota, timeout, safety, parsing, or citation failure returns the deterministic lexical fallback instead of ungrounded text.
 
 ## Test data and evaluation design
 
@@ -130,7 +131,7 @@ Tests cover extraction per format, locators, OCR fallback and amount normalizati
 
 - Bind only to `127.0.0.1`; configure a strict origin allowlist and no credentials wildcard.
 - Stream size validation, magic-byte checks, sanitized UUID paths, parser isolation via timeouts/bounded workers, and no direct file-serving route.
-- No document content, filenames, or extracted text in routine logs. No telemetry or model downloads. All configuration comes from environment variables and checked-in examples contain no secrets.
+- No document content, filenames, questions, answers, provider bodies, or extracted text in routine logs. No telemetry or model downloads. The optional Gemini request is the only intended outbound runtime path and receives only the current question plus bounded retrieved excerpts; checked-in configuration contains placeholders, never secrets.
 - SQLite writes are short and transactional; enable WAL and foreign keys. One analysis job per workspace is serialized to prevent recompute races.
 - `/health` reports capability modes, not document contents. Startup logs report active similarity/OCR modes once.
 - Local backup is a consistent copy of the database plus `data/files`; restore instructions must keep both together. A public/multi-user deployment is unsafe without authentication, authorization, encryption/retention policy, stronger job durability, rate limiting, and hardened parser sandboxing.
@@ -143,7 +144,7 @@ Tests cover extraction per format, locators, OCR fallback and amount normalizati
 4. **M3 - backend/data:** normalization, entities, facts and statuses. Verify MedSaathi budgets/deadlines/receipt and Scenario B approval state against independent labels.
 5. **M4 - backend/data:** four-signal relationships, config and dev-only tuning, graph evidence. Verify all dev true links and zero `must_not_link` false links.
 6. **M5 - backend lead:** cluster-scoped potential conflicts, explained approval transitions, review patches and audit. Verify expected conflicts/non-conflicts and no cross-project comparison.
-7. **M6 - backend lead:** events, passage endpoints/search and deterministic ask. Verify order, separate dates, all values, ambiguity note, and dereferenceable citations.
+7. **M6 - backend lead:** events, passage endpoints/search and deterministic ask; later extend generic Ask with an opt-in provider adapter while preserving the contract and deterministic field-answer path. Verify order, separate dates, all values, ambiguity note, dereferenceable citations, provider failure fallback, and disabled-by-default tests.
 8. **M7 - frontend lead:** environment files, Windows-friendly run/load commands, demo loader, live contract smoke path, only minimal real frontend fixes. Verify `npm run build`, frontend tests, and an endpoint-order smoke test or browser walkthrough.
 9. **M8 - data/evaluation:** three methods, per-format/dev/held-out metrics and report. No held-out tuning.
 10. **Gates - QA, code review, security/privacy, devops, blind-spot:** run the entire suite twice, inspect upload/data risks, review maintainability, dry-run setup, and record launch gaps. High/Critical findings block completion.
@@ -156,6 +157,7 @@ Tests cover extraction per format, locators, OCR fallback and amount normalizati
 3. **Tiny synthetic set encourages overfitting:** scenario definitions independent of output, held-out folder inaccessible to tuning, multiple formats/paraphrases/traps, and explicit non-generalization language.
 4. **Relationship clusters leak across projects:** exact project-id mismatch guard, workspace scoping, conservative threshold, must-not-link tests, and rejected-edge exclusion.
 5. **Concurrent recomputation creates partial or stale results:** workspace-level serialization, transactionally replace derived rows, deterministic ordering, and integration tests with simultaneous ready events.
+6. **Optional provider leaks content or exceeds intended usage:** explicit opt-in, top-three bounded excerpts, hostile-evidence instructions, no tools/grounding/retries, strict time/output/response limits, a five-attempt process fuse, provider-independent citations, safe logs, and deterministic fallback. The fuse resets on restart and is not a quota or billing guarantee.
 
 ## Decision records
 
@@ -179,15 +181,15 @@ Tests cover extraction per format, locators, OCR fallback and amount normalizati
 **Alternatives:** Embed snippets in JSON blobs, rejected because they drift from source records.  
 **Consequences:** Recompute must preserve or atomically replace evidence links and tests dereference every output.
 
-### ADR-3: Deterministic core with optional local model adapters
+### ADR-3: Deterministic core with optional model adapters
 
 **Date:** 2026-11-14  
 **Status:** accepted
 
-**Context:** Runtime must be private, offline, testable, and honest about unavailable heavy models.  
-**Decision:** Rules, normalization, TF-IDF, and deterministic answer templates are required; OCR, spaCy, and local embeddings are optional adapters with explicit modes.  
-**Alternatives:** Network LLM or mandatory downloaded models, rejected by privacy/offline constraints.  
-**Consequences:** Quality is bounded but reproducible; evaluation reports the active method/mode.
+**Context:** The core must be private, testable, evidence-linked, and honest about unavailable models. Some users also want better prose for generic evidence questions.
+**Decision:** Rules, normalization, TF-IDF, and deterministic field-answer templates remain required. OCR, spaCy, and local embeddings are optional local adapters. A separately opted-in, test-limited Gemini adapter may synthesize only generic answers from bounded retrieved evidence; citations and fallback remain server-controlled.
+**Alternatives:** A provider-first or unrestricted chat design was rejected because it weakens privacy, auditability, cost control, and offline operation.
+**Consequences:** Default operation remains local and reproducible. Opting in transmits a question and excerpts to Google, so privacy notices and provider controls become part of the operating boundary; free-tier data may be used to improve Google's products.
 
 ### ADR-4: In-process background work for the local product
 

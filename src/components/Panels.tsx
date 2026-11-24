@@ -1,10 +1,10 @@
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
-import { motion } from "framer-motion";
 import { useConflicts, useGraph, useReviewConflict, useReviewRelationship } from "@/api/hooks";
 import type { ID, RelationshipSignals } from "@/api/types";
 import { REL_LABEL } from "@/lib/format";
 import { Counter } from "./Counter";
 import { ReviewControl } from "./Review";
+import { MotionMeter } from "@/animations/motion";
 
 const SIGNAL_LABEL: Record<keyof RelationshipSignals, string> = {
   entityOverlap: "Shared entities",
@@ -42,11 +42,10 @@ export function RelationshipPanel({ id }: { id: ID }) {
           <div key={k} className="grid grid-cols-[120px_1fr_42px] items-center gap-4">
             <dt className="text-sm text-muted-foreground">{SIGNAL_LABEL[k]}</dt>
             <dd className="h-px bg-hairline">
-              <motion.div
-                className="h-[3px] -translate-y-px bg-foreground"
-                initial={{ width: 0 }}
-                animate={{ width: `${rel.signals[k] * 100}%` }}
-                transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
+              <MotionMeter
+                value={rel.signals[k]}
+                className="relative -top-px h-[3px] bg-foreground"
+                delay={120 + i * 70}
               />
             </dd>
             <Counter value={rel.signals[k]} className="text-right font-mono text-xs" />

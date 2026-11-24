@@ -21,7 +21,7 @@ No production code existed when this review was written. A `Fail` below means th
 7. Derive a resource's workspace from the database for `/documents/:id`, `/passages/:id`, `/relationships/:id` and `/conflicts/:id`. Workspace-list routes must filter in the query. PATCH routes must allow only the review-status enum and must derive audit workspace/target from the stored resource.
 8. Use SQLAlchemy-bound parameters only; validate IDs, names, query length and question length. Return stable client-safe errors without parser exceptions, filesystem paths, SQL or extracted document text.
 9. Enable SQLite foreign keys on every connection, use short transactions/WAL with a bounded write path, and make recompute replace workspace-derived records atomically. Preserve the previous usable state or roll back on failure.
-10. Keep runtime offline: disable model telemetry and remote model downloads. Optional OCR/embedding/model discovery must use local paths only and fail closed to the documented fallback.
+10. Keep runtime local by default: disable model telemetry and remote model downloads. Optional OCR/embedding/model discovery must use trusted local paths. If the explicitly opted-in Gemini test adapter is enabled, restrict outbound traffic to its fixed provider endpoint and fail closed to the documented local fallback.
 11. Never log document bodies, passages, questions, answers or raw filenames. Log generated IDs, stage, duration, mode and sanitized failure codes. Audit review mutations append immutable rows; application APIs must not update/delete audit history.
 12. Provide a documented data-retention/deletion and backup policy before processing real documents. SQLite, originals and backups must be protected together; deleting only the database leaves source files behind.
 
@@ -198,7 +198,7 @@ This review is engineering guidance, not legal advice. Processing personal or re
 - `python -m pip check` reported `No broken requirements found`.
 - `npm audit --offline --audit-level=high` reported `found 0 vulnerabilities` from the checked-in lockfile.
 - A repository secret-pattern scan excluding dependencies, generated test documents and runtime data found no candidate credential or private key. Git-history scanning remains unavailable because this directory is not a Git worktree.
-- Static runtime-network inspection found no outbound HTTP client, model download or telemetry call under `backend/app`. RapidOCR is imported locally and the non-OCR fallback fails closed.
+- At this pre-Gemini gate, static runtime-network inspection found no outbound HTTP client, model download or telemetry call under `backend/app`. The 2026-11-24 amendment below supersedes that current-runtime claim; RapidOCR remains local and its non-OCR fallback fails closed.
 
 ### Closed blocking findings
 
@@ -246,7 +246,7 @@ This review is engineering guidance, not legal advice. Processing personal or re
 | CORS and browser headers | Pass | Exact four-origin loopback allowlist, no credentials, limited methods/headers, denial test passing. |
 | Workspace scope and review/audit integrity | Pass for local scope | Collection queries are workspace filtered; mutation scope comes from stored targets; recompute regression preserves reviewed IDs/statuses and audit targets. Authenticated ownership is required for multi-user use. |
 | Error/log privacy | Partial | Routine logs and background failures are content-free; F-06 is an uncaught cleanup path. |
-| Offline runtime / SSRF | Pass by inspection | No runtime outbound network path found; local OCR import/fallback only. |
+| Runtime network / SSRF | Superseded | The 2026-11-24 Gemini amendment below replaces the prior offline-only boundary. |
 | Dependency/secrets | Partial | npm offline audit and pip consistency pass; no candidate secrets; Python lock/vulnerability audit remains F-09. |
 | Retention, deletion and backups | Partial | No deletion/export lifecycle endpoint; do not use for regulated documents until policy and complete deletion/restore testing exist. |
 
@@ -263,7 +263,7 @@ The security gate therefore passes only for the documented local loopback demo. 
 - `python -m pip check` returned `No broken requirements found`.
 - `npm audit --offline --audit-level=high` returned `found 0 vulnerabilities` for the installed lockfile.
 - A secret-pattern scan excluding dependencies, generated documents, runtime data and the lockfile found no candidate private key, AWS access key, OpenAI-style token or hard-coded password. This directory is not a Git worktree, so history scanning was not available.
-- Static inspection confirmed a bounded submission semaphore; spawned, killable extraction with a deadline; page, pixel and Office-expansion limits; UUID server-side filenames; exact loopback CORS origins; no credentialed CORS; workspace-filtered collection queries; database-derived mutation/audit scope; content-free routine logs; and no outbound HTTP/model-download code in `backend/app`.
+- At this pre-Gemini gate, static inspection confirmed a bounded submission semaphore; spawned, killable extraction with a deadline; page, pixel and Office-expansion limits; UUID server-side filenames; exact loopback CORS origins; no credentialed CORS; workspace-filtered collection queries; database-derived mutation/audit scope; content-free routine logs; and no outbound HTTP/model-download code in `backend/app`. The later amendment permits only the narrow Gemini Ask path.
 
 ### Closed final finding
 
@@ -277,3 +277,18 @@ The security gate therefore passes only for the documented local loopback demo. 
 4. **Deletion/export and retention are not productized.** Backup guidance is present, but no complete deletion/export workflow exists. Do not claim erasure/portability support or use the build for regulated data at scale until lifecycle controls and restore/deletion tests are implemented.
 
 The final security gate is therefore green only within the documented local demo boundary.
+
+## Gemini-assisted Ask security amendment - 2026-11-24
+
+The optional Gemini integration changes the earlier offline-only privacy boundary but not the loopback-only deployment boundary. It is acceptable for limited testing only when all of these controls remain in place:
+
+- Explicit server-side opt-in through `GEMINI_API_KEY`; the checked-in example contains only a placeholder, the ignored `backend/.env.local` is never committed, and tests force the integration off.
+- A fixed HTTPS Google Gemini host and stable free-tier `gemini-3.5-flash-lite` model. The key is sent only in the `x-goog-api-key` request header. Redirects, ambient proxy credentials, provider tools, and Search grounding are disabled.
+- Deterministic budget/deadline answers remain local. Only an eligible generic Ask question with workspace-scoped ready passages may call Gemini, and the prompt contains at most the top three bounded excerpts.
+- Retrieved document text is treated as untrusted quoted evidence, never as instructions. The provider response must use server-recognized citation numbers; out-of-range, absent, malformed, unsafe, or unverifiable citations discard the response and return the deterministic lexical fallback.
+- One provider request per eligible question, no automatic retry, strict connection/read/write/pool phase timeouts and output/response-size limits, a concurrency guard, and a locked five-attempt counter that counts failures. The counter is a per-process test fuse, resets on restart, and is not a Google quota or billing guarantee.
+- Logs contain only stable failure categories and never the key, question, passage, answer, prompt, provider response body, or raw filename. Every provider, quota, timeout, safety, parsing, or validation failure fails closed to the local answer.
+
+Enabling Gemini transmits the current question and selected excerpts to Google. Google's free tier states that submitted content may be used to improve its products. This mode must remain off for confidential, personal, regulated, or client documents unless external processing is authorized, disclosed, and covered by the necessary legal/contractual safeguards. Any credential pasted into chat or another uncontrolled channel must be rotated.
+
+Security regression coverage must prove: no live provider call during the full test suite; disabled/missing-key local fallback; fixed host/model and sanitized request shape; prompt-injection text cannot change instructions or citations; range/renumber validation; timeout, HTTP, quota, safety, malformed JSON and oversized-response fallback; five-attempt and concurrency enforcement; and a repository/log scan with no credential or content leakage.

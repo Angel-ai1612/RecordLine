@@ -48,7 +48,8 @@ export interface Entity {
 }
 
 export type ReviewStatus = "pending" | "confirmed" | "rejected";
-export type RelationshipType = "revision_of" | "references" | "supports" | "contradicts" | "same_topic";
+export type RelationshipType =
+  "revision_of" | "references" | "supports" | "contradicts" | "same_topic";
 
 export interface RelationshipSignals {
   entityOverlap: number;

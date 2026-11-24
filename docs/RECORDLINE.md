@@ -21,7 +21,7 @@
 
 RECORDLINE is a local, evidence-first document-intelligence workbench. A single local user creates a workspace, uploads PDF, DOCX, XLSX, PNG, or JPEG files, and follows extracted source passages through document relationships, potential inconsistencies, timeline events, and cited answers.
 
-The central design objective is *inspectable assistance*: every stored conclusion is tied to persisted source passages. RECORDLINE does not use a runtime LLM, does not make runtime network calls, and does not decide which side of a disagreement is true. It flags evidence for human review.
+The central design objective is *inspectable assistance*: every stored conclusion is tied to persisted source passages, and RECORDLINE does not decide which side of a disagreement is true. The default runtime is local. An explicitly enabled Gemini test adapter can synthesize a generic Ask response only from a small retrieved evidence set; citations remain local and provider failures fall back to the deterministic answer.
 
 | Objective | Implemented approach | Success boundary |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The central design objective is *inspectable assistance*: every stored conclusio
 
 - Cloud, public, or multi-user document service.
 - Authentication, tenant authorization, remote TLS, or account management.
-- General-purpose generative question answering or automatic truth adjudication.
+- General-purpose or unconstrained generative chat, and automatic truth adjudication.
 - Support for `.txt`, `.eml`, encrypted Office/PDF files, macro-enabled Office files, or files with external Office relationships.
 - A claim of real-world model accuracy from the bundled synthetic evaluation corpus.
 
@@ -98,7 +98,7 @@ flowchart TB
     api --> worker[Bounded worker executor]
     worker --> child[Killable extraction subprocess]
   end
-  browser -. no required runtime network .- outside[No cloud or LLM dependency]
+  api -. optional generic Ask only .-> gemini[Google Gemini API\nquestion + bounded excerpts]
 ```
 
 ### UML component/data-flow diagram
@@ -275,7 +275,7 @@ score = 0.45E + 0.25S + 0.20R + 0.10T
 
 ### Timeline, search, and Ask
 
-Explicit dates in persisted passages create events. Events sort deterministically by `(eventDate, documentId, event id)`. Passage search is workspace-scoped and uses lexical term overlap/substrings in the active HTTP endpoint. Ask detects budget/deadline intent, selects the relevant relationship component, renders an extractive answer with ordered citations, and includes an ambiguity note for differing values. There is no generative answer model.
+Explicit dates in persisted passages create events. Events sort deterministically by `(eventDate, documentId, event id)`. Passage search is workspace-scoped and uses lexical term overlap/substrings in the active HTTP endpoint. Ask detects budget/deadline intent, selects the relevant relationship component, renders an extractive answer with ordered citations, and includes an ambiguity note for differing values. For other questions with local matches, an explicitly configured Gemini adapter may synthesize concise prose from the question and at most three bounded excerpts. The server validates citation numbers against those passages and otherwise returns the local lexical fallback.
 
 ## Data model and API
 
@@ -300,8 +300,9 @@ RECORDLINE is approved only for the documented single-user, loopback-local bound
 - The queue is bounded and extraction runs in a spawned, deadline-limited child process. This is not a CPU/memory/privilege sandbox.
 - Originals receive UUID server-side paths and are not web-served. SQLite, WAL/SHM sidecars, and `backend/data/files/` must be backed up/restored together while the backend is stopped.
 - CORS is restricted to configured loopback Vite origins; response headers include `nosniff`, frame denial, and no-store.
-- Routine logs avoid document bodies, passages, questions, answers, and raw filenames. No runtime outbound HTTP, LLM, telemetry, or model download path is intended.
+- Routine logs avoid document bodies, passages, questions, answers, provider bodies, and raw filenames. No telemetry or model download path is intended. When Gemini is enabled, the single fixed provider call for an eligible generic Ask question is the only intended outbound runtime path.
 - Uploaded materials may be sensitive. Use operating-system account controls and full-disk/back-up encryption; obtain appropriate legal/security review for real regulated or personal data.
+- Free-tier Gemini requests may be used to improve Google's products. The question and selected excerpts therefore must not be confidential, personal, regulated, or client data unless that external processing is authorized and disclosed.
 
 See [security review](security-review.md), [privacy notes](privacy-notes.md), and [local operations](deploy.md).
 
@@ -335,6 +336,8 @@ npm run build
 .\.venv\Scripts\python.exe backend\evaluate.py
 ```
 
+Gemini is optional and disabled by default. For a limited local test, copy `backend/.env.example` to the ignored `backend/.env.local`, set the placeholder `GEMINI_API_KEY`, and restart the backend. Never use a frontend `VITE_*` variable or commit the key. The stable free-tier `gemini-3.5-flash-lite` adapter uses no Search grounding or tools, makes no retries, and permits at most five attempts per backend process. That counter resets on restart and is not a Google quota/billing guarantee.
+
 | Symptom | Check |
 | --- | --- |
 | UI shows mock/session data | Set `VITE_API_BASE_URL=http://127.0.0.1:8000` in `.env.local` and restart Vite. |
@@ -342,6 +345,7 @@ npm run build
 | Image has no text | Check `/health` for `ocrMode`; unavailable OCR retains the document without fabricated text. |
 | Document remains failed | Read its safe processing error and re-upload; a backend restart marks interrupted active jobs failed. |
 | Restore seems incomplete | Restore the database, sidecars, and originals from the same stopped-backend backup. |
+| Gemini is not used | Confirm the backend-only key is set in `backend/.env.local`, restart the backend, and ask a non-budget/deadline question with matching passages. Provider failures intentionally look like the local lexical fallback. |
 
 ## Limits and roadmap
 

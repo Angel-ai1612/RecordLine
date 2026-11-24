@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { useDocuments, useTimeline } from "@/api/hooks";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { useEvidence } from "@/components/EvidenceDrawer";
@@ -22,7 +21,7 @@ function Timeline() {
   const { open } = useEvidence();
   return (
     <div className="workbench-page">
-      <h1>Timeline</h1>
+      <h1 data-motion="heading">Timeline</h1>
       <Pipeline />
       <div className="mt-5">
         <QueryState query={q} />
@@ -38,13 +37,8 @@ function Timeline() {
                 </tr>
               </thead>
               <tbody>
-                {q.data.map((e, i) => (
-                  <motion.tr
-                    key={e.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                  >
+                {q.data.map((e) => (
+                  <tr key={e.id} data-motion="row">
                     <td className="whitespace-nowrap font-mono text-xs">{fmtDate(e.eventDate)}</td>
                     <td className="whitespace-nowrap font-mono text-xs text-muted-foreground">
                       {fmtDate(e.fileDate)}
@@ -59,7 +53,7 @@ function Timeline() {
                         {docs.data?.find((d) => d.id === e.documentId)?.filename ?? e.documentId}
                       </Button>
                     </td>
-                  </motion.tr>
+                  </tr>
                 ))}
               </tbody>
             </table>

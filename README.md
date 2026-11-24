@@ -4,12 +4,12 @@ RECORDLINE is a local, evidence-first document intelligence workbench. It ingest
 
 Read the complete [RECORDLINE technical documentation](docs/RECORDLINE.md) for objectives, architecture, languages/frameworks, algorithms, methodology, UML/use-case/context diagrams, API overview, data model, operations, and limitations. Existing `DOCTRACE_*` environment-variable names and `doctrace.db` are implementation compatibility identifiers.
 
-The backend is intentionally local and private. It binds to `127.0.0.1`, makes no runtime LLM or network calls, and stores the SQLite database and uploaded originals under `backend/data/`. It does not decide which conflicting value is correct.
+The backend remains a loopback-only, single-user service and stores the SQLite database and uploaded originals under `backend/data/`. Its deterministic analysis does not decide which conflicting value is correct. An optional, explicitly configured Gemini test mode can send a question and a small set of retrieved excerpts to Google for a cited generic Ask response; without that configuration, Ask remains entirely local.
 
 ## Requirements
 
 - Windows PowerShell
-- Python 3.11
+- Python 3.11 or 3.12
 - Node.js and npm
 - About 1 GB of free space for the virtual environment, frontend dependencies, generated corpus, database, and OCR runtime
 
@@ -51,18 +51,31 @@ Backend:
 Frontend:
 
 ```powershell
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
 Open the Vite URL printed in the frontend terminal, normally `http://127.0.0.1:8080`. `.env.local` selects the real HTTP API at `http://127.0.0.1:8000`. Delete or empty `VITE_API_BASE_URL` to use session-only mock data instead.
 
-On Python 3.11, both servers can be launched together:
+With a Python 3.11 or 3.12 virtual environment, both servers can be launched together:
 
 ```powershell
 npm run dev:all
 ```
 
-The combined runner deliberately refuses other Python versions. It streams both servers and stops both when one fails or when you press Ctrl+C.
+The combined runner binds both services to `127.0.0.1`, deliberately refuses Python versions outside 3.11-3.12, streams both servers, and stops both when one fails or when you press Ctrl+C.
+
+### Optional Gemini test mode
+
+Gemini is disabled unless a backend-only credential is configured. To opt in, copy the placeholder file and edit the ignored local copy:
+
+```powershell
+Copy-Item backend\.env.example backend\.env.local
+notepad backend\.env.local
+```
+
+Set `DOCTRACE_GEMINI_ENABLED=true` and `GEMINI_API_KEY` in `backend/.env.local`; never put the real value in a checked-in file, frontend variable, command line, screenshot, or log. Restart the backend after changing it. The adapter uses the stable free-tier `gemini-3.5-flash-lite` model, without Google Search grounding or other tools. It is attempted only for a generic Ask question that has local evidence; deterministic budget/deadline answers remain local. Each backend process permits at most five provider attempts, makes one request per eligible question with no automatic retry, and falls back to the local lexical answer on a timeout, provider/quota error, unsafe or malformed response, or citation-validation failure.
+
+This is a test fuse, not a Google quota or billing guarantee: it resets when the backend restarts, and Google applies limits per project. In free-tier mode, the question and up to the top three retrieved excerpts are transmitted to Google and may be used to improve Google's products. Do not enable it for confidential, personal, regulated, or client material unless that external processing is authorized. Rotate any credential that has been pasted into chat or otherwise exposed.
 
 ## Load and inspect the generated demo
 
@@ -122,8 +135,9 @@ These figures are from a tiny generated corpus and are regression evidence only,
 | `DOCTRACE_SIMILARITY_MODE` | `tfidf` | Reported local similarity mode |
 | `SEED_DEFAULT_WORKSPACE` | unset | Optional idempotent default-workspace ID |
 | `DOCTRACE_TEST_FONT` | auto-detected | Test generator font containing the rupee glyph |
+| `GEMINI_API_KEY` | unset | Backend-only opt-in for limited Gemini-assisted generic Ask responses |
 
-Do not put secrets or document content in environment variables or logs.
+Keep the Gemini key only in the ignored `backend/.env.local` file or a process environment supplied by a trusted secret mechanism. Never use a `VITE_*` variable for it. Do not put document content in environment variables or logs.
 
 ## Data, backup, and limitations
 
@@ -135,8 +149,9 @@ Known boundaries:
 - Do not expose it through `0.0.0.0`, a reverse proxy, port forwarding, or a tunnel.
 - Parser work is bounded and time-limited in child processes, but a public hostile-upload service requires stronger OS/container sandboxing and quotas.
 - The current frontend build succeeds but warns about an initial client chunk near 550 kB.
-- The working environment used for the 2026-11-15 verification had Python 3.12.14. Python 3.11 is the supported target and enforced by `npm run dev:all`, but a Python 3.11 run was not available on that machine and remains a release check.
+- The combined runner supports Python 3.11 and 3.12. The current live startup and complete suite were verified on Python 3.12.14; a Python 3.11 release run remains required before distribution.
 - Local processing does not remove privacy obligations. Protect the device and backups, define retention, and obtain qualified security/privacy/legal review before real regulated or commercial use.
+- Gemini test mode creates an external data-transfer boundary: the current question and retrieved excerpts leave the workstation. The five-attempt process fuse is deliberately small but does not replace Google project quotas or billing controls.
 
 Architecture decisions live in [ARCHITECTURE.md](ARCHITECTURE.md). Security, privacy, accessibility, and blind-spot reviews are under `docs/`.
 

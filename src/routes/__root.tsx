@@ -10,8 +10,7 @@ import {
   useParams,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Files,
   Graph,
@@ -31,6 +30,7 @@ import { usingMock } from "@/api/client";
 import { useWorkspaces, useDocuments } from "@/api/hooks";
 import { Button } from "@/components/ui/button";
 import { STATUS_LABEL } from "@/lib/format";
+import { useReducedMotion, useRouteMotion } from "@/animations/motion";
 function NotFoundComponent() {
   return (
     <div className="workbench-page">
@@ -131,6 +131,9 @@ function Shell() {
   const current = q.data?.find((w) => w.id === workspaceId);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const router = useRouter();
+  const routeRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  useRouteMotion(routeRef, pathname, reducedMotion);
   const title = workspaceId
     ? (NAV.find(([key]) => pathname.endsWith(`/${key}`))?.[1] ?? "Workspace")
     : pathname === "/about"
@@ -171,38 +174,59 @@ function Shell() {
           <div className="workspace-switcher border-b border-hairline px-4 py-5">
             <p className="eyebrow mb-2">Workspace</p>
             <div className="relative">
-              <select className="w-full appearance-none pr-7 text-xs" aria-label="Switch workspace" value={workspaceId ?? ""} onChange={(e) => {
-                const id = e.target.value;
-                if (id) void router.navigate({ to: "/w/$workspaceId/documents", params: { workspaceId: id } });
-                else void router.navigate({ to: "/workspaces" });
-              }}>
+              <select
+                className="w-full appearance-none pr-7 text-xs"
+                aria-label="Switch workspace"
+                value={workspaceId ?? ""}
+                onChange={(e) => {
+                  const id = e.target.value;
+                  if (id)
+                    void router.navigate({
+                      to: "/w/$workspaceId/documents",
+                      params: { workspaceId: id },
+                    });
+                  else void router.navigate({ to: "/workspaces" });
+                }}
+              >
                 <option value="">All workspaces</option>
-                {q.data?.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+                {q.data?.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.name}
+                  </option>
+                ))}
               </select>
-              <CaretDown className="pointer-events-none absolute right-2 top-3 text-muted-foreground" size={12} />
+              <CaretDown
+                className="pointer-events-none absolute right-2 top-3 text-muted-foreground"
+                size={12}
+              />
             </div>
           </div>
         )}
         <nav className="primary-navigation grid gap-1 p-3" aria-label="Main navigation">
-          <Link to="/workspaces" title="All workspaces" className="nav-link flex items-center gap-3 px-3 py-2.5 text-muted-foreground" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link
+            to="/workspaces"
+            title="All workspaces"
+            className="nav-link flex items-center gap-3 px-3 py-2.5 text-muted-foreground"
+            activeProps={{ className: "bg-secondary text-primary" }}
+          >
             <FolderSimple size={18} />
             {!collapsed && <span className="sidebar-label">All workspaces</span>}
           </Link>
-          {workspaceId ? (
-            NAV.map(([key, label, Icon]) => (
-              <Link
-                key={key}
-                to={`/w/$workspaceId/${key}`}
-                params={{ workspaceId }}
-                title={label}
-                className="nav-link flex items-center gap-3 px-3 py-2.5 text-muted-foreground"
-                activeProps={{ className: "bg-secondary text-primary" }}
-              >
-                <Icon size={18} weight="regular" />
-                {!collapsed && <span className="sidebar-label">{label}</span>}
-              </Link>
-            ))
-          ) : null}
+          {workspaceId
+            ? NAV.map(([key, label, Icon]) => (
+                <Link
+                  key={key}
+                  to={`/w/$workspaceId/${key}`}
+                  params={{ workspaceId }}
+                  title={label}
+                  className="nav-link flex items-center gap-3 px-3 py-2.5 text-muted-foreground"
+                  activeProps={{ className: "bg-secondary text-primary" }}
+                >
+                  <Icon size={18} weight="regular" />
+                  {!collapsed && <span className="sidebar-label">{label}</span>}
+                </Link>
+              ))
+            : null}
           <Link
             to="/about"
             title="How DocTrace works"
@@ -233,22 +257,21 @@ function Shell() {
             <SidebarSimple />
           </Button>
           <span className="header-breadcrumb text-xs text-muted-foreground">DocTrace</span>
-          <span className="header-breadcrumb text-muted-foreground" aria-hidden="true">/</span>
+          <span className="header-breadcrumb text-muted-foreground" aria-hidden="true">
+            /
+          </span>
           <span className="text-sm font-medium">{title}</span>
           <span className="ml-auto hidden max-w-72 truncate text-xs text-muted-foreground sm:block">
             {current?.name ?? ""}
           </span>
           {workspaceId && <ProcessingStatus workspaceId={workspaceId} />}
-          <span className="mode-label font-mono text-[10px] text-muted-foreground">{usingMock ? "Demo data" : "Live"}</span>
+          <span className="mode-label font-mono text-[10px] text-muted-foreground">
+            {usingMock ? "Demo data" : "Live"}
+          </span>
         </header>
-        <motion.main
-          key={`${workspaceId ?? "global"}-${pathname}`}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-        >
+        <main ref={routeRef} key={`${workspaceId ?? "global"}-${pathname}`} data-motion="route">
           <Outlet />
-        </motion.main>
+        </main>
       </div>
     </div>
   );
@@ -257,11 +280,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <MotionConfig reducedMotion="user">
-        <EvidenceProvider>
-          <Shell />
-        </EvidenceProvider>
-      </MotionConfig>
+      <EvidenceProvider>
+        <Shell />
+      </EvidenceProvider>
     </QueryClientProvider>
   );
 }

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { useAuditTrail } from "@/api/hooks";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { QueryState, WorkspaceEmpty, Pipeline } from "@/components/WorkspaceState";
@@ -12,7 +11,7 @@ function Audit() {
   const q = useAuditTrail(useWorkspaceId());
   return (
     <div className="workbench-page">
-      <h1>Audit</h1>
+      <h1 data-motion="heading">Audit</h1>
       <Pipeline />
       <div className="mt-5">
         <QueryState query={q} />
@@ -29,13 +28,8 @@ function Audit() {
                 </tr>
               </thead>
               <tbody>
-                {q.data.map((a, i) => (
-                  <motion.tr
-                    key={a.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: i * 0.04 }}
-                  >
+                {q.data.map((a) => (
+                  <tr key={a.id} data-motion="row">
                     <td className="whitespace-nowrap font-mono text-xs">
                       {a.createdAt.slice(0, 16).replace("T", " ")}
                     </td>
@@ -47,7 +41,7 @@ function Audit() {
                       {a.action}
                     </td>
                     <td className="text-muted-foreground">{a.note ?? ""}</td>
-                  </motion.tr>
+                  </tr>
                 ))}
               </tbody>
             </table>

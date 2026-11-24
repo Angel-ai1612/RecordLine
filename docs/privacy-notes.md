@@ -1,6 +1,6 @@
 # RECORDLINE Privacy and Data-Lifecycle Notes
 
-Review date: 2026-11-14. This is engineering guidance, not legal advice. The current scope is a local, single-user tool bound to `127.0.0.1`, with no authentication, telemetry, cloud service, runtime model download, or outbound LLM call. Those assumptions materially limit exposure, but they do not make uploaded documents non-sensitive. Obtain qualified legal review before selling RECORDLINE, processing personal or regulated data at scale, or making it remotely accessible.
+Review date: 2026-11-24. This is engineering guidance, not legal advice. The current scope is a local, single-user tool bound to `127.0.0.1`, with no authentication, telemetry, cloud hosting, or runtime model download. Gemini-assisted generic Ask is an optional external-processing mode: when explicitly enabled, a question and a small set of retrieved excerpts are sent to Google. Default/local mode makes no outbound LLM call. Obtain qualified legal review before enabling the provider for personal or regulated material, selling RECORDLINE, processing data at scale, or making it remotely accessible.
 
 ## Current data inventory
 
@@ -13,12 +13,12 @@ Review date: 2026-11-14. This is engineering guidance, not legal advice. The cur
 | Entities, facts, normalized values and statuses | Deterministic analysis | SQLite analysis tables | Graph/conflict/ask APIs | May include people, organizations, money, dates and inferred associations |
 | Relationships, conflicts and timeline events | Evidence review and chronology | SQLite derived tables with passage evidence | Graph/conflict/timeline APIs | Derived links can be sensitive or misleading; product must keep them reviewable and evidence-linked |
 | Review audit rows | Accountability for confirmed/rejected items | Append-only SQLite `audit` | Audit API | Actor is presently a local label, not authenticated identity; audit is not non-repudiation |
-| Search terms and questions | Fulfil the immediate request | Process memory only in the planned architecture | Local service process | Must not be logged or persisted by default; they can contain copied sensitive text |
-| Deterministic answer text and citations | Return evidence-based answers | Response/process memory only in the planned architecture | Requesting local browser | Must not be logged or cached beyond normal browser/process behavior |
+| Search terms and questions | Fulfil the immediate request | Process memory only | Local service; Google also receives the current question when Gemini is enabled | Must not be logged or persisted locally; a question can contain sensitive text and free-tier provider handling applies |
+| Answer text, selected excerpts and citations | Return evidence-based answers | Response/process memory only | Local browser; Gemini receives up to three bounded excerpts for eligible generic Ask requests when enabled | Must not be logged or cached locally beyond normal browser/process behavior; provider retention/use terms apply to transmitted content |
 | Operational events (ID, stage, duration, mode, safe error code) | Troubleshooting and health | Local application logs if enabled | Local OS users allowed to read logs | Logs must exclude raw filenames, document text, queries, answers, paths and stack traces |
 | Synthetic development corpus | Testing and evaluation | `backend/tests/data/` | Repository users | Must remain fictional and clearly separated from real uploads |
 
-The design uses no analytics, advertising tracker, cookie, external processor, or cross-border transfer. Optional OCR, spaCy and embedding components must load only trusted local artifacts. If any telemetry, crash reporting, cloud backup, hosted model, support upload, or external authentication provider is later added, it becomes a processor/data-transfer decision and requires this inventory, notices, consent/legal basis, contracts and settings to be reassessed.
+The design uses no analytics, advertising tracker, or cookie. Gemini is the only optional external processor: it is disabled by default and receives only the current question plus bounded retrieved excerpts for eligible generic Ask requests. Free-tier content may be used to improve Google's products, and processing location/retention is governed by Google's terms. Optional OCR, spaCy and embedding components must load only trusted local artifacts. Any enabled provider, telemetry, crash reporting, cloud backup, support upload, or external authentication becomes a processor/data-transfer decision and requires suitable notice, legal basis/consent where applicable, contracts, transfer safeguards, and settings.
 
 ## Retention, deletion, export and backups
 
@@ -38,6 +38,7 @@ Before using real documents:
 - Workspace IDs are isolation keys, not user authorization. Any remote, proxied, container-published, tunneled or multi-user use requires authentication, per-user/object authorization, TLS, session/CSRF design where applicable, quotas, secure account deletion/export, and a fresh privacy impact assessment.
 - Evidence-based results remain potential relationships or inconsistencies. The interface and documentation must not imply that an inferred link is proof, that a different value is automatically wrong, or that an audit action identifies a legally accountable person.
 - Provide clear notice before upload: what is stored, that processing is local, active OCR/similarity modes, limitations, retention, deletion/export availability, and who can access the computer and backups.
+- If Gemini is enabled, clearly disclose before Ask that the question and selected excerpts leave the device for Google processing; offer the local-only fallback as a meaningful alternative.
 - Do not use real uploaded documents to tune rules, thresholds or models without a separately documented purpose, legal basis/consent where applicable, minimization, de-identification, retention limit and opt-out or alternative.
 
 ## Sensitive, regulated and children's data
@@ -59,7 +60,7 @@ Before selling or collecting data at scale, owners should expect to need:
 
 ## Incident basics
 
-Before real use, name an incident owner and keep a short runbook: isolate the service/device without destroying evidence; preserve privacy-safe logs; identify affected originals, extracts, backups and accounts; rotate any exposed credentials; assess notification duties with legal counsel; communicate without exposing additional document content; restore from a tested clean backup; and record corrective actions. A lost or compromised device containing the database, originals or backups is a potential data incident even when RECORDLINE made no network call.
+Before real use, name an incident owner and keep a short runbook: isolate the service/device without destroying evidence; preserve privacy-safe logs; identify affected originals, extracts, transmitted provider prompts, backups and accounts; rotate any exposed credentials; assess notification duties with legal counsel; communicate without exposing additional document content; restore from a tested clean backup; and record corrective actions. A lost device or leaked Gemini credential may be a data incident even if the backend remains loopback-only.
 
 ## Prioritized gaps and owners
 
@@ -75,7 +76,7 @@ Before real use, name an incident owner and keep a short runbook: isolate the se
 - **Encrypted, access-controlled, restore-tested backups** — devops/security.
 - **Full-disk encryption and restrictive data-directory permissions** — user/devops.
 - **Upload notice, privacy policy and disputed-result correction process** — product/docs/legal.
-- **Privacy-safe logging and network-offline verification** — backend/QA/security.
+- **Privacy-safe logging and provider-boundary verification** — backend/QA/security. Prove default mode is offline and enabled mode can contact only the fixed Gemini endpoint with bounded content.
 - **Incident response owner and breach runbook** — product/security/legal.
 
 ### Nice to have for synthetic-only development
@@ -87,9 +88,9 @@ Before real use, name an incident owner and keep a short runbook: isolate the se
 ## Verification checklist for the final gate
 
 - Confirm no routine logs include document text, raw filenames, search terms, questions, answers, local paths or stack traces.
-- Confirm runtime does not contact networks or download models in every advertised fallback mode.
+- Confirm default/fallback runtime does not contact networks or download models; when Gemini is enabled, confirm only the fixed provider endpoint receives bounded question/evidence content.
 - Confirm original, temporary and derived data locations are documented and excluded from source control.
 - Confirm a backup contains matching database and originals, restores successfully, and follows the retention schedule.
 - If deletion/export is not implemented, describe it explicitly as unsupported; do not imply otherwise.
-- Confirm no telemetry, analytics, cookie or external processor was added without updating this document and user-facing notices.
+- Confirm Gemini is disabled by default, provider use is disclosed, free-tier improvement use is understood, and no other telemetry, analytics, cookie, or external processor was added without updating this document and user-facing notices.
 - Confirm synthetic fixtures contain no real personal data and evaluation results are not presented as general accuracy claims.

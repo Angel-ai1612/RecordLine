@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { MotionReveal } from "@/animations/motion";
 import { useConflicts } from "@/api/hooks";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { PassageCard, useEvidence } from "@/components/EvidenceDrawer";
@@ -31,7 +31,7 @@ function Conflicts() {
   if (!selected)
     return (
       <div className="workbench-page">
-        <h1>Conflicts</h1>
+        <h1 data-motion="heading">Conflicts</h1>
         <WorkspaceEmpty title="No conflicts found" />
       </div>
     );
@@ -47,6 +47,7 @@ function Conflicts() {
         <nav className="border-r border-hairline bg-card p-3">
           {q.data?.map((c) => (
             <Button
+              data-motion="row"
               key={c.id}
               variant="ghost"
               className={`mb-1 h-auto w-full flex-col items-start gap-3 whitespace-normal border p-3 text-left ${selected.id === c.id ? "border-primary bg-secondary" : "border-transparent"}`}
@@ -60,14 +61,14 @@ function Conflicts() {
             </Button>
           ))}
         </nav>
-        <motion.section
+        <MotionReveal
           key={selected.id}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
+          motionKey={selected.id}
+          as="section"
           className="min-w-0 p-5"
         >
           <div className="mb-5 flex items-center justify-between">
-            <h1>{selected.field}</h1>
+            <h1 data-motion="heading">{selected.field}</h1>
             <StatusTag status={selected.reviewStatus} />
           </div>
           <div className="grid gap-4 xl:grid-cols-2">
@@ -96,7 +97,7 @@ function Conflicts() {
           </Button>
           <ConflictPanel id={selected.id} />
           <Pipeline />
-        </motion.section>
+        </MotionReveal>
       </div>
     </div>
   );

@@ -1,11 +1,50 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+
+def _load_local_env() -> None:
+    """Load only the documented backend secrets without overriding the process."""
+    path = BACKEND_DIR / ".env.local"
+    if not path.is_file():
+        return
+    allowed = {"DOCTRACE_GEMINI_ENABLED", "DOCTRACE_GEMINI_MAX_CALLS", "GEMINI_API_KEY"}
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        name = name.strip()
+        if name not in allowed:
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+            value = value[1:-1]
+        os.environ.setdefault(name, value)
+
+
+def _enabled(value: str) -> bool:
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _gemini_call_limit(value: str) -> int:
+    try:
+        parsed = int(value)
+    except ValueError:
+        return 5
+    return max(1, min(parsed, 5))
+
+
+_load_local_env()
 
 
 def _origins(value: str) -> tuple[str, ...]:
@@ -37,6 +76,12 @@ class Settings:
     )
     seed_default_workspace: str | None = os.getenv("SEED_DEFAULT_WORKSPACE") or None
     similarity_mode: str = os.getenv("DOCTRACE_SIMILARITY_MODE", "tfidf")
+    gemini_enabled: bool = _enabled(os.getenv("DOCTRACE_GEMINI_ENABLED", "false"))
+    gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""), repr=False)
+    gemini_max_calls: int = field(
+        default_factory=lambda: _gemini_call_limit(os.getenv("DOCTRACE_GEMINI_MAX_CALLS", "5"))
+    )
+    gemini_model: str = "gemini-3.5-flash-lite"
 
 
 settings = Settings()

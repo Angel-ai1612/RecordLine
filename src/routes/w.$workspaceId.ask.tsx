@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { MotionReveal } from "@/animations/motion";
 import { PaperPlaneTilt } from "@phosphor-icons/react";
 import { Fragment, useState } from "react";
 import { useAsk, useDocuments } from "@/api/hooks";
@@ -31,7 +31,7 @@ function Ask() {
   if (!docs.data?.length)
     return (
       <div className="workbench-page">
-        <h1>Ask</h1>
+        <h1 data-motion="heading">Ask</h1>
         <WorkspaceEmpty title="No documents to ask about yet" />
       </div>
     );
@@ -39,8 +39,18 @@ function Ask() {
   return (
     <div className="flex min-h-[calc(100svh-56px)] flex-col">
       <div className="workbench-page flex-1">
-        <h1>Ask</h1>
+        <h1 data-motion="heading">Ask</h1>
         <Pipeline />
+        <aside className="mt-4 border border-hairline bg-card p-3 text-sm text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-wide text-foreground">
+            Optional Gemini assistance
+          </p>
+          <p className="mt-2 leading-6">
+            When enabled in the local backend, your question and up to three relevant extracted
+            passages are sent to Google. Citation buttons still open the local source evidence; if
+            Gemini is disabled or unavailable, Ask uses the local deterministic fallback.
+          </p>
+        </aside>
         <div className="mx-auto mt-6 max-w-4xl">
           {messages.map((m, i) => (
             <div key={i} className="mb-8">
@@ -105,7 +115,7 @@ function AnswerView({ answer }: { answer: Answer }) {
       open({ title: `Citation ${n}`, subtitle: name(c.documentId), passageIds: [c.passageId] });
   };
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+    <MotionReveal motionKey={answer.text}>
       <p className="leading-7">
         {answer.text.split(/(\[\d+\])/g).map((part, i) => {
           const m = part.match(/^\[(\d+)\]$/);
@@ -133,7 +143,7 @@ function AnswerView({ answer }: { answer: Answer }) {
       )}
       <ol className="mt-4">
         {answer.citations.map((c, i) => (
-          <li key={c.passageId} className="border-b border-hairline">
+          <li key={c.passageId} className="border-b border-hairline" data-motion="row">
             <Button
               variant="link"
               className="h-auto whitespace-normal px-0 py-2 font-mono text-xs"
@@ -144,6 +154,6 @@ function AnswerView({ answer }: { answer: Answer }) {
           </li>
         ))}
       </ol>
-    </motion.div>
+    </MotionReveal>
   );
 }

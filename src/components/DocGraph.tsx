@@ -11,10 +11,11 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useMemo, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { animate, createDrawable, createScope } from "animejs";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import type { Document, Entity, Graph, Relationship } from "@/api/types";
 import { FILE_LABEL, REL_LABEL, STATUS_LABEL } from "@/lib/format";
+import { StatusTrace, useReducedMotion } from "@/animations/motion";
 
 type DocData = {
   doc: Document;
@@ -32,43 +33,40 @@ type RelData = {
   onActivate?: () => void;
 };
 
-function activateWithKeyboard(event: ReactKeyboardEvent, action: (() => void) | undefined) {
-  if (!action || (event.key !== "Enter" && event.key !== " ")) return;
-  event.preventDefault();
-  event.stopPropagation();
-  action();
-}
-
-function useDrift(index: number) {
+function GraphNodeReveal({ index, children }: { index: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  if (reduce) return {};
-  const amp = 4 + (index % 3) * 2;
-  return {
-    animate: { x: [0, amp, 0, -amp, 0], y: [0, -amp, 0, amp * 0.6, 0] },
-    transition: { duration: 14 + (index % 4) * 3, repeat: Infinity, ease: "easeInOut" as const },
-  };
+  useEffect(() => {
+    if (!ref.current || reduce) return;
+    const scope = createScope({ root: ref.current }).add(() => {
+      animate(ref.current!, {
+        opacity: [0, 1],
+        scale: [0.94, 1],
+        duration: 280,
+        delay: Math.min(index * 45, 220),
+        ease: "out(3)",
+      });
+    });
+    return () => scope.revert();
+  }, [index, reduce]);
+  return <div ref={ref}>{children}</div>;
 }
 
 function DocNode({ data }: NodeProps<Node<DocData>>) {
   const { doc, selected, index } = data;
-  const drift = useDrift(index);
   const busy = doc.status !== "ready" && doc.status !== "failed";
   return (
-    <motion.div {...drift}>
+    <GraphNodeReveal index={index}>
       <Handle type="target" position={Position.Left} />
       <Handle type="source" position={Position.Right} />
-      <motion.button
+      <button
         type="button"
         aria-label={`Document ${doc.filename}, ${STATUS_LABEL[doc.status]}. Inspect evidence`}
         onClick={(event) => {
           event.stopPropagation();
           data.onActivate?.();
         }}
-        onKeyDown={(event) => activateWithKeyboard(event, data.onActivate)}
-        {...(data.interactive ? { layoutId: `node-${doc.id}` } : {})}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.1 + index * 0.08 }}
+        data-motion="graph-node"
         className={`paper-surface w-[200px] px-4 py-3 text-left ${selected ? "outline outline-2 outline-offset-2 outline-signal" : ""}`}
       >
         <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-wider text-paper-muted">
@@ -80,42 +78,72 @@ function DocNode({ data }: NodeProps<Node<DocData>>) {
         <div className="mt-1.5 truncate font-display text-[0.95rem]">{doc.filename}</div>
         {busy && (
           <div className="mt-2 h-px w-full bg-paper-border">
-            <motion.div
-              className="h-px bg-signal"
-              animate={{ width: ["0%", "100%"] }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-            />
+            <StatusTrace className="h-px bg-signal" />
           </div>
         )}
-      </motion.button>
-    </motion.div>
+      </button>
+    </GraphNodeReveal>
   );
 }
 
 function EntityNode({ data }: NodeProps<Node<EntData>>) {
-  const drift = useDrift(data.index + 2);
   return (
-    <motion.div {...drift}>
+    <GraphNodeReveal index={data.index + 2}>
       <Handle type="target" position={Position.Top} />
       <Handle type="source" position={Position.Bottom} />
-      <motion.button
+      <button
         type="button"
         aria-label={`${data.entity.type} entity ${data.entity.name}. Inspect evidence`}
         onClick={(event) => {
           event.stopPropagation();
           data.onActivate?.();
         }}
-        onKeyDown={(event) => activateWithKeyboard(event, data.onActivate)}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 + data.index * 0.06 }}
+        data-motion="graph-node"
         className={`border bg-background px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider ${
           data.selected ? "border-signal text-signal" : "border-hairline text-muted-foreground"
         }`}
       >
         {data.entity.name}
-      </motion.button>
-    </motion.div>
+      </button>
+    </GraphNodeReveal>
+  );
+}
+
+function AnimatedEdgePath({
+  path,
+  stroke,
+  strokeWidth,
+  opacity,
+}: {
+  path: string;
+  stroke: string;
+  strokeWidth: number;
+  opacity: number;
+}) {
+  const ref = useRef<SVGPathElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!ref.current || reduce) return;
+    const scope = createScope({ root: ref.current }).add(() => {
+      animate(createDrawable(ref.current!), {
+        draw: ["0 0", "0 1"],
+        duration: 520,
+        delay: 120,
+        ease: "inOut(2)",
+      });
+    });
+    return () => scope.revert();
+  }, [reduce]);
+  return (
+    <path
+      ref={ref}
+      d={path}
+      fill="none"
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      opacity={opacity}
+      style={{ pointerEvents: "none" }}
+    />
   );
 }
 
@@ -129,7 +157,6 @@ function RelEdge(props: EdgeProps<Edge<RelData>>) {
     sourcePosition,
     targetPosition,
   });
-  const reduce = useReducedMotion();
   if (!data) return null;
   const { rel, selected, showLabel } = data;
   const isConflict = rel.type === "contradicts";
@@ -143,17 +170,23 @@ function RelEdge(props: EdgeProps<Edge<RelData>>) {
   return (
     <>
       <BaseEdge id={`${id}-hit`} path={path} style={{ stroke: "transparent", strokeWidth: 18 }} />
-      <motion.path
-        d={path}
-        fill="none"
-        stroke={stroke}
-        strokeWidth={selected ? 2 : 1 + rel.score}
-        strokeDasharray={rel.reviewStatus === "pending" ? "5 5" : undefined}
-        initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: rel.reviewStatus === "rejected" ? 0.4 : 1 }}
-        transition={{ duration: 1.2, ease: "easeInOut", delay: 0.4 }}
-        style={{ pointerEvents: "none" }}
-      />
+      {rel.reviewStatus === "pending" ? (
+        <path
+          d={path}
+          fill="none"
+          stroke={stroke}
+          strokeWidth={selected ? 2 : 1 + rel.score}
+          strokeDasharray="5 5"
+          style={{ pointerEvents: "none" }}
+        />
+      ) : (
+        <AnimatedEdgePath
+          path={path}
+          stroke={stroke}
+          strokeWidth={selected ? 2 : 1 + rel.score}
+          opacity={rel.reviewStatus === "rejected" ? 0.4 : 1}
+        />
+      )}
       {showLabel && (
         <EdgeLabelRenderer>
           <button
@@ -163,7 +196,6 @@ function RelEdge(props: EdgeProps<Edge<RelData>>) {
               event.stopPropagation();
               data.onActivate?.();
             }}
-            onKeyDown={(event) => activateWithKeyboard(event, data.onActivate)}
             className={`nodrag nopan absolute border bg-background px-1.5 py-0.5 font-mono text-[0.6rem] ${
               selected || isConflict
                 ? "border-signal text-signal"

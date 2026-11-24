@@ -19,7 +19,11 @@ import { createHttpApi } from "./httpApi";
 export interface DocTraceApi {
   listWorkspaces(): Promise<Workspace[]>;
   createWorkspace(name: string): Promise<Workspace>;
-  uploadDocument(workspaceId: ID, file: File, onProgress?: (fraction: number) => void): Promise<Document>;
+  uploadDocument(
+    workspaceId: ID,
+    file: File,
+    onProgress?: (fraction: number) => void,
+  ): Promise<Document>;
   listDocuments(workspaceId: ID): Promise<Document[]>;
   getDocument(documentId: ID): Promise<Document>;
   getPassage(passageId: ID): Promise<Passage>;
@@ -34,7 +38,7 @@ export interface DocTraceApi {
 }
 
 // The single switch: set VITE_API_BASE_URL to use the real backend, leave it unset for the mock.
-const baseUrl = import.meta.env['VITE_API_BASE_URL'] as string | undefined;
+const baseUrl = import.meta.env["VITE_API_BASE_URL"] as string | undefined;
 
 export const api: DocTraceApi = baseUrl ? createHttpApi(baseUrl) : mockApi;
 export const usingMock = !baseUrl;

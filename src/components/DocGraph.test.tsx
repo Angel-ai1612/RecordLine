@@ -89,7 +89,7 @@ const graph: Graph = {
 };
 
 describe("DocGraph keyboard inspection", () => {
-  it("activates document, entity, and relationship inspectors with the keyboard", () => {
+  it("activates each native graph control once when its keyboard click is synthesized", () => {
     const onSelectDoc = vi.fn();
     const onSelectEntity = vi.fn();
     const onSelectRel = vi.fn();
@@ -114,13 +114,19 @@ describe("DocGraph keyboard inspection", () => {
 
     documentControl.focus();
     fireEvent.keyDown(documentControl, { key: "Enter" });
+    fireEvent.click(documentControl);
     entityControl.focus();
     fireEvent.keyDown(entityControl, { key: " " });
+    fireEvent.click(entityControl);
     relationshipControl.focus();
     fireEvent.keyDown(relationshipControl, { key: "Enter" });
+    fireEvent.click(relationshipControl);
 
+    expect(onSelectDoc).toHaveBeenCalledOnce();
     expect(onSelectDoc).toHaveBeenCalledWith(graph.documents[0]);
+    expect(onSelectEntity).toHaveBeenCalledOnce();
     expect(onSelectEntity).toHaveBeenCalledWith(graph.entities[0]);
+    expect(onSelectRel).toHaveBeenCalledOnce();
     expect(onSelectRel).toHaveBeenCalledWith(graph.relationships[0]);
   });
 });

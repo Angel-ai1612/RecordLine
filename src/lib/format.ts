@@ -17,7 +17,12 @@ export function fmtLocator(l: Locator) {
   return parts.join("  ·  ") || "no locator";
 }
 
-export const FILE_LABEL: Record<FileType, string> = { pdf: "PDF", docx: "Word", xlsx: "Sheet", image: "Scan" };
+export const FILE_LABEL: Record<FileType, string> = {
+  pdf: "PDF",
+  docx: "Word",
+  xlsx: "Sheet",
+  image: "Scan",
+};
 
 export const STATUS_LABEL: Record<DocumentStatus, string> = {
   queued: "Queued",

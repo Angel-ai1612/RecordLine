@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,6 +16,7 @@ from .analysis import PROJECT_RE, relevant_component
 from .config import settings
 from .database import SessionLocal, get_db, init_db
 from .extraction import OCR
+from .gemini import Evidence, answer_with_gemini
 from .models import (
     Audit, Conflict, ConflictFact, Document, DocumentEntity, Entity, Event, Fact,
     Passage, Relationship, RelationshipEvidence, Workspace,
@@ -30,6 +32,70 @@ from .schemas import (
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("doctrace")
+
+
+_SECTION_HELP = {
+    "timeline": (
+        "Timeline organizes dated events extracted from the active workspace's passages in "
+        "chronological order. Use it to see what happened when, compare event dates with document "
+        "dates, and open the supporting source passage. It summarizes evidence; it does not create "
+        "deadlines or decide which conflicting date is correct."
+    ),
+    "graph": (
+        "Graph shows how documents and extracted entities are connected. Use it to explore related "
+        "records, inspect relationship strength, open supporting evidence, and confirm or reject links."
+    ),
+    "conflicts": (
+        "Conflicts lists differing extracted values, such as competing budgets or deadlines, for human "
+        "review. Use the cited passages to compare the sources and confirm or reject the flagged issue."
+    ),
+    "documents": (
+        "Documents is where you upload files and check extraction status. Open a ready document to "
+        "inspect its metadata and the evidence RECORDLINE extracted from it."
+    ),
+    "ask": (
+        "Ask answers questions about evidence in the active workspace. Budget and deadline questions "
+        "use deterministic extraction; other evidence questions may use Gemini when enabled, and every "
+        "accepted answer keeps citations to local source passages."
+    ),
+    "audit": (
+        "Audit is the review-history log. It records confirmation and rejection actions so you can see "
+        "what was reviewed, which item changed, and when the action occurred."
+    ),
+}
+_HELP_MARKERS = ("section", "page", "tab", "feature", "in this app", "use of", "used for", "purpose")
+_GRAPH_RELATIONSHIP_PHRASES = (
+    "closely related",
+    "closest related",
+    "most related",
+    "strongest relationship",
+    "highest relationship",
+    "highest-scoring relationship",
+)
+_CITATION_SHAPED_FILENAME = re.compile(r"\[(\d+)\]")
+
+
+def _section_help(question: str) -> str | None:
+    lower = " ".join(question.lower().split())
+    if not any(marker in lower for marker in _HELP_MARKERS):
+        return None
+    for section, explanation in _SECTION_HELP.items():
+        if section in lower:
+            return explanation
+    return None
+
+
+def _asks_for_closest_graph_relationship(question: str) -> bool:
+    lower = " ".join(question.lower().split())
+    has_document = any(term in lower for term in ("file", "document", "record"))
+    return "graph" in lower and has_document and any(
+        phrase in lower for phrase in _GRAPH_RELATIONSHIP_PHRASES
+    )
+
+
+def _display_filename(filename: str) -> str:
+    """Keep a filename readable without letting it create fake citation controls."""
+    return _CITATION_SHAPED_FILENAME.sub(r"(\1)", filename)
 
 
 def _id(prefix: str) -> str:
@@ -110,6 +176,78 @@ def _conflict(db: Session, row: Conflict, with_facts: bool = False):
         facts = db.scalars(select(Fact).where(Fact.id.in_(fact_ids))).all() if fact_ids else []
         return ConflictWithFacts(**base, facts=[_fact(f) for f in facts])
     return ConflictOut(**base)
+
+
+def _closest_graph_relationship_answer(db: Session, workspace_id: str) -> AnswerOut:
+    relationship = db.scalar(
+        select(Relationship)
+        .where(
+            Relationship.workspace_id == workspace_id,
+            Relationship.review_status != "rejected",
+        )
+        .order_by(Relationship.score.desc(), Relationship.id)
+        .limit(1)
+    )
+    if relationship is None:
+        return AnswerOut(
+            text="No non-rejected document relationship is available in Graph for this workspace.",
+            citations=[],
+        )
+
+    document_ids = (relationship.source_doc_id, relationship.target_doc_id)
+    documents = {
+        document.id: document
+        for document in db.scalars(
+            select(Document).where(
+                Document.workspace_id == workspace_id,
+                Document.id.in_(document_ids),
+            )
+        ).all()
+    }
+    if set(documents) != set(document_ids):
+        return AnswerOut(
+            text="The closest Graph relationship could not be resolved to two files in this workspace.",
+            citations=[],
+        )
+
+    evidence = db.scalars(
+        select(Passage)
+        .join(RelationshipEvidence, RelationshipEvidence.passage_id == Passage.id)
+        .join(Document, Document.id == Passage.document_id)
+        .where(
+            RelationshipEvidence.relationship_id == relationship.id,
+            Document.workspace_id == workspace_id,
+            Passage.document_id.in_(document_ids),
+        )
+        .order_by(RelationshipEvidence.id, Passage.id)
+    ).all()
+    citations: list[Citation] = []
+    seen_passages: set[str] = set()
+    for passage in evidence:
+        if passage.id in seen_passages:
+            continue
+        seen_passages.add(passage.id)
+        citations.append(Citation(passage_id=passage.id, document_id=passage.document_id))
+    cited_document_ids = {citation.document_id for citation in citations}
+    if cited_document_ids != set(document_ids):
+        return AnswerOut(
+            text=(
+                "The closest non-rejected Graph relationship does not have resolvable supporting "
+                "evidence from both files."
+            ),
+            citations=[],
+        )
+
+    markers = ", ".join(f"[{index}]" for index in range(1, len(citations) + 1))
+    source = _display_filename(documents[relationship.source_doc_id].filename)
+    target = _display_filename(documents[relationship.target_doc_id].filename)
+    return AnswerOut(
+        text=(
+            f"The closest non-rejected relationship in Graph is between {source} and {target}, "
+            f"with score {relationship.score:.3f}. Evidence: {markers}."
+        ),
+        citations=citations,
+    )
 
 
 @app.get("/health", response_model=HealthOut)
@@ -262,7 +400,7 @@ def ask(workspace_id: str, payload: AskRequest, db: Session = Depends(get_db)):
     field = "project_budget" if any(x in lower for x in ("budget", "cost", "fund", "money")) else None
     if field is None and any(x in lower for x in ("deadline", "due", "submission", "submit")):
         field = "submission_deadline"
-    component = relevant_component(db, workspace_id, payload.question)
+    component = relevant_component(db, workspace_id, payload.question) if field else set()
     if field and component:
         facts = db.scalars(select(Fact).where(Fact.workspace_id == workspace_id, Fact.document_id.in_(component), Fact.field == field)).all()
         docs = {d.id: d for d in db.scalars(select(Document).where(Document.id.in_(component))).all()}
@@ -277,16 +415,47 @@ def ask(workspace_id: str, payload: AskRequest, db: Session = Depends(get_db)):
                     continue
                 seen.add(key)
                 citations.append(Citation(passage_id=fact.passage_id, document_id=fact.document_id))
-                clauses.append(f"{docs[fact.document_id].filename} records {fact.raw_value} as {fact.status} [{len(citations)}]")
+                clauses.append(
+                    f"{_display_filename(docs[fact.document_id].filename)} records "
+                    f"{fact.raw_value} as {fact.status} [{len(citations)}]"
+                )
             values = {f.normalized_value for f in facts}
             ambiguity = None
             if len(values) > 1:
                 ambiguity = "The evidence contains differing values. DocTrace does not decide which value is correct."
             return AnswerOut(text="; ".join(clauses) + ".", citations=citations, ambiguity_note=ambiguity)
+    if field is None and _asks_for_closest_graph_relationship(payload.question):
+        return _closest_graph_relationship_answer(db, workspace_id)
+    section_help = _section_help(payload.question)
+    if section_help:
+        return AnswerOut(text=section_help, citations=[])
     hits = search_passages(workspace_id, payload.question, db)
     if not hits:
         return AnswerOut(text="No extracted passage in this workspace answers that question.", citations=[])
     top = hits[:3]
+    generated = None
+    if field is None:
+        generated = answer_with_gemini(
+            payload.question,
+            [
+                Evidence(
+                    passage_id=hit.passage.id,
+                    document_id=hit.passage.document_id,
+                    text=hit.passage.text,
+                )
+                for hit in top
+            ],
+            settings,
+        )
+    if generated:
+        cited = [top[index - 1] for index in generated.evidence_indexes]
+        return AnswerOut(
+            text=generated.text,
+            citations=[
+                Citation(passage_id=hit.passage.id, document_id=hit.passage.document_id)
+                for hit in cited
+            ],
+        )
     return AnswerOut(
         text="The closest evidence appears in " + ", ".join(f"[{i + 1}]" for i in range(len(top))) + ".",
         citations=[Citation(passage_id=hit.passage.id, document_id=hit.passage.document_id) for hit in top],

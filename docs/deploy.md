@@ -7,7 +7,7 @@ RECORDLINE is not approved for a public or multi-user deployment. This guide cov
 - Backend: `127.0.0.1:8000` only.
 - Frontend: the local Vite URL, normally `127.0.0.1:8080`.
 - Storage: `backend/data/doctrace.db` plus `backend/data/files/`.
-- No authentication, remote TLS, public ingress, cloud processor, telemetry, or runtime model download.
+- No authentication, remote TLS, public ingress, telemetry, or runtime model download. The optional Gemini test adapter is an external processor for eligible generic Ask requests only; it is disabled unless a backend-only key is configured.
 
 Binding to `0.0.0.0`, forwarding the port, using a tunnel, or placing the API behind a reverse proxy changes the trust model and is unsupported. Before that change, add authentication, object authorization, TLS, CSRF/session controls where relevant, quotas, deletion/export, an incident plan, and a fresh security/privacy assessment.
 
@@ -30,16 +30,29 @@ Start separately:
 ```
 
 ```powershell
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Or, with a Python 3.11 virtual environment:
+Or, with a Python 3.11 or 3.12 virtual environment:
 
 ```powershell
 npm run dev:all
 ```
 
-The actual verification host had Python 3.12.14. Backend unit/regression tests and evaluation ran there, but the combined runner correctly rejected it because production support is explicitly Python 3.11. Complete the Python 3.11 release check before distributing a release.
+The combined runner accepts Python 3.11-3.12 and explicitly binds both services to `127.0.0.1`. The complete suite, live health endpoint, and frontend workspace page were verified on Python 3.12.14. Complete the Python 3.11 release check before distributing a release.
+
+### Optional Gemini test configuration
+
+To enable the provider only for a small local test, create the ignored backend secret file from its placeholder:
+
+```powershell
+Copy-Item backend\.env.example backend\.env.local
+notepad backend\.env.local
+```
+
+Set `DOCTRACE_GEMINI_ENABLED=true` and `GEMINI_API_KEY` there, then restart the backend. Do not put the value in `.env.example`, `.env.local` at the repository root, a `VITE_*` variable, a command line, logs, or screenshots. The backend uses stable free-tier `gemini-3.5-flash-lite`, no Search grounding or tools, one request per eligible generic question, no automatic retries, and at most five provider attempts per process. Restarting resets this local fuse; it does not prove or enforce the Google project's active quota or billing state.
+
+Enabling this mode sends the question and up to three retrieved document excerpts to Google. Free-tier content may be used to improve Google's products. Keep it disabled for confidential, personal, regulated, or client documents unless that transfer is authorized and covered by suitable notices/agreements. Deterministic budget/deadline answers stay local, and any provider, quota, timeout, safety, parsing, or citation-validation failure falls back to the local lexical response.
 
 ## Smoke and acceptance checks
 
@@ -75,6 +88,7 @@ Before importing real documents:
 - Confirm the process is listening only on `127.0.0.1`.
 - Confirm `backend/data/` is excluded from source control and protected by OS account permissions/full-disk encryption.
 - Confirm free disk space is sufficient for originals, the SQLite database, temporary uploads, and backups.
+- If Gemini is enabled, confirm external processing is authorized, the five-attempt test fuse matches the intended session, and the Google project dashboard supplies the actual quota/billing view. Rotate any exposed credential.
 
 Processing uses a bounded queue and a spawned extraction process with a deadline. On queue saturation, the upload is removed and the API returns a safe busy response. A timeout or parser failure marks only the affected document failed. Startup marks interrupted `extracting`, `ocr`, or `analyzing` rows failed with a request to upload again.
 
@@ -128,7 +142,7 @@ If the device or backup may be compromised, stop the service without destroying 
 
 ## Release blockers and deferred work
 
-- Run the complete suite on Python 3.11 and add a 3.11 CI job.
+- Run the complete suite on Python 3.11 and add a 3.11/3.12 CI matrix.
 - Produce a resolved/hash-locked Python dependency set and run a dependency/license audit.
 - Expand independent annotations so relationship precision can be measured across every candidate pair, not only labelled positives and must-not-link traps.
 - Add deletion/export and retention workflows before processing real personal data at scale.

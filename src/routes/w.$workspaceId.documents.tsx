@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { UploadSimple, File } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { useDocuments, useUpload } from "@/api/hooks";
@@ -9,6 +8,7 @@ import { QueryState } from "@/components/WorkspaceState";
 import { FILE_ACCEPT, uploadError } from "@/lib/validation";
 import { FILE_LABEL, PIPELINE, STATUS_LABEL, fmtDate } from "@/lib/format";
 import { pageHead } from "@/lib/head";
+import { MotionMeter } from "@/animations/motion";
 export const Route = createFileRoute("/w/$workspaceId/documents")({
   head: () =>
     pageHead(
@@ -57,10 +57,11 @@ function Documents() {
       <div className="page-heading">
         <div>
           <p className="eyebrow mb-2">Source library</p>
-          <h1>Documents</h1>
+          <h1 data-motion="heading">Documents</h1>
         </div>
         <span className="collection-count">{docs.data?.length ?? 0} files</span>
       </div>
+      <div className="mb-6 h-px bg-hairline" data-motion="trace" aria-hidden="true" />
       <section
         onDragOver={(e) => {
           e.preventDefault();
@@ -109,7 +110,7 @@ function Documents() {
             <span>{name}</span>
             <span>Uploading {Math.round(value * 100)}%</span>
           </div>
-          <motion.div className="mt-2 h-0.5 bg-primary" animate={{ width: `${value * 100}%` }} />
+          <MotionMeter value={value} className="mt-2 h-0.5 w-full bg-primary" />
         </div>
       ))}
       <div className="mt-6">
@@ -130,17 +131,12 @@ function Documents() {
                 </tr>
               </thead>
               <tbody>
-                {docs.data.map((d, i) => {
+                {docs.data.map((d) => {
                   const stages = PIPELINE.filter((s) => s !== "ocr" || d.fileType === "image");
                   const stage = stages.indexOf(d.status);
                   const busy = !["ready", "failed"].includes(d.status);
                   return (
-                    <motion.tr
-                      key={d.id}
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.04 }}
-                    >
+                    <tr key={d.id} data-motion="row">
                       <td>
                         <div className="flex items-center gap-2">
                           <span className="document-icon">
@@ -153,12 +149,10 @@ function Documents() {
                             {stages.map((s, index) => (
                               <div key={s}>
                                 <div className="h-0.5 bg-border">
-                                  <motion.div
-                                    className="h-0.5 bg-primary"
-                                    animate={{
-                                      width:
-                                        index < stage ? "100%" : index === stage ? "60%" : "0%",
-                                    }}
+                                  <MotionMeter
+                                    value={index < stage ? 1 : index === stage ? 0.6 : 0}
+                                    className="h-0.5 w-full bg-primary"
+                                    delay={index * 60}
                                   />
                                 </div>
                                 <span className="mt-1 block font-mono text-[10px] text-muted-foreground">
@@ -178,7 +172,7 @@ function Documents() {
                       <td className="whitespace-nowrap font-mono text-xs text-muted-foreground">
                         {fmtDate(d.fileDate)}
                       </td>
-                    </motion.tr>
+                    </tr>
                   );
                 })}
               </tbody>

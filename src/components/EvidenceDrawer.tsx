@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { createScope, createTimeline, spring } from "animejs";
 import { X, WarningCircle } from "@phosphor-icons/react";
 import {
   createContext,
@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -14,13 +15,12 @@ import type { ID } from "@/api/types";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { Button } from "./ui/button";
 import { fmtDate, fmtLocator, FILE_LABEL } from "@/lib/format";
+import { useReducedMotion } from "@/animations/motion";
 
 export interface EvidenceRequest {
   title: string;
   subtitle?: string;
   passageIds: ID[];
-  /** Shared layout id so the opening element morphs into the drawer. */
-  layoutId?: string;
   /** Extra content such as review controls or a signal breakdown. Rendered live, so it may use hooks. */
   extra?: ReactNode;
   /** Optional labels per passage, for example a fact status. */
@@ -41,8 +41,62 @@ export function useEvidence() {
 
 export function EvidenceProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<EvidenceRequest | null>(null);
-  const close = useCallback(() => setCurrent(null), []);
-  const value = useMemo(() => ({ open: setCurrent, close, current }), [close, current]);
+  const [closing, setClosing] = useState(false);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const reduce = useReducedMotion();
+  const finalizeClose = useCallback(() => {
+    setClosing(false);
+    setCurrent(null);
+    triggerRef.current?.focus();
+  }, []);
+  const open = useCallback((request: EvidenceRequest) => {
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    setClosing(false);
+    setCurrent(request);
+  }, []);
+  const close = useCallback(() => {
+    if (!current || closing) return;
+    if (reduce) {
+      finalizeClose();
+      return;
+    }
+    setClosing(true);
+  }, [closing, current, finalizeClose, reduce]);
+  const value = useMemo(() => ({ open, close, current }), [close, current, open]);
+
+  useEffect(() => {
+    const layer = layerRef.current;
+    const drawer = drawerRef.current;
+    if (!current || !layer || !drawer) return;
+    if (reduce) {
+      if (closing) finalizeClose();
+      return;
+    }
+
+    const scope = createScope({ root: layer }).add(() => {
+      const scrim = layer.querySelector<HTMLElement>('[data-motion="evidence-scrim"]');
+      const timeline = createTimeline({
+        defaults: { duration: 280, ease: spring({ stiffness: 260, damping: 32 }) },
+        onComplete: () => {
+          if (!closing) return;
+          finalizeClose();
+        },
+      });
+      if (closing) {
+        timeline
+          .add(drawer, { x: "100%" }, 0)
+          .add(scrim, { opacity: 0, duration: 180, ease: "out(2)" }, 0);
+      } else {
+        timeline
+          .add(scrim, { opacity: [0, 1], duration: 180, ease: "out(2)" }, 0)
+          .add(drawer, { x: ["100%", "0%"] }, 0);
+      }
+    });
+
+    return () => scope.revert();
+  }, [closing, current, finalizeClose, reduce]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -50,70 +104,96 @@ export function EvidenceProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [close]);
 
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!current || !drawer) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const controls = Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (element) =>
+          !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
+      );
+      if (!controls.length) {
+        event.preventDefault();
+        drawer.focus();
+        return;
+      }
+
+      const first = controls[0]!;
+      const last = controls.at(-1)!;
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || !drawer.contains(document.activeElement))
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last || !drawer.contains(document.activeElement))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    drawer.addEventListener("keydown", onKey);
+    return () => drawer.removeEventListener("keydown", onKey);
+  }, [current]);
+
   return (
     <Ctx.Provider value={value}>
       {children}
-      <AnimatePresence>
-        {current && (
-          <>
-            <motion.div
-              key="scrim"
-              className="fixed inset-0 z-40 bg-background/70"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={close}
-            />
-            <motion.aside
-              key="drawer"
-              {...(current.layoutId ? { layoutId: current.layoutId } : { initial: { x: "100%" } })}
-              role="dialog"
-              aria-label={`Evidence: ${current.title}`}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[min(960px,100vw)] flex-col border-l border-hairline bg-card"
-              animate={{ x: 0 }}
-              exit={{ x: "100%", transition: { duration: 0.25 } }}
-              transition={{ type: "spring", stiffness: 260, damping: 32 }}
-            >
-              <div className="flex items-start justify-between gap-6 border-b border-hairline px-8 py-6">
-                <div>
-                  <p className="eyebrow">Evidence</p>
-                  <h2 className="mt-2 text-xl">{current.title}</h2>
-                  {current.subtitle && (
-                    <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-                      {current.subtitle}
-                    </p>
-                  )}
-                </div>
-                <Button variant="outline" onClick={close} aria-label="Close evidence">
-                  <X size={16} />
-                </Button>
-              </div>
-              <div className="flex-1 overflow-y-auto px-8 py-8">
-                {current.extra && <div className="mb-8">{current.extra}</div>}
-                <div
-                  className={`grid gap-4 ${current.passageIds.length > 1 ? "md:grid-cols-2" : ""}`}
-                >
-                  {current.passageIds.map((id, i) => (
-                    <motion.div
-                      key={id}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 + i * 0.08 }}
-                    >
-                      <PassageCard passageId={id} label={current.labels?.[id]} />
-                    </motion.div>
-                  ))}
-                </div>
-                {current.passageIds.length === 0 && (
-                  <p className="text-sm text-muted-foreground">
-                    No passages attached to this item.
-                  </p>
+      {current && (
+        <div ref={layerRef}>
+          <div
+            className="fixed inset-0 z-40 bg-background/70"
+            data-motion="evidence-scrim"
+            onClick={close}
+          />
+          <aside
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
+            aria-label={`Evidence: ${current.title}`}
+            data-motion="evidence-drawer"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[min(960px,100vw)] flex-col border-l border-hairline bg-card"
+          >
+            <div className="flex items-start justify-between gap-6 border-b border-hairline px-8 py-6">
+              <div>
+                <p className="eyebrow">Evidence</p>
+                <h2 className="mt-2 text-xl">{current.title}</h2>
+                {current.subtitle && (
+                  <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{current.subtitle}</p>
                 )}
               </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+              <Button variant="outline" onClick={close} aria-label="Close evidence" autoFocus>
+                <X size={16} />
+              </Button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-8 py-8">
+              {current.extra && <div className="mb-8">{current.extra}</div>}
+              <div
+                className={`grid gap-4 ${current.passageIds.length > 1 ? "md:grid-cols-2" : ""}`}
+              >
+                {current.passageIds.map((id) => (
+                  <div key={id}>
+                    <PassageCard passageId={id} label={current.labels?.[id]} />
+                  </div>
+                ))}
+              </div>
+              {current.passageIds.length === 0 && (
+                <p className="text-sm text-muted-foreground">No passages attached to this item.</p>
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
     </Ctx.Provider>
   );
 }

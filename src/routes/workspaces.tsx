@@ -18,21 +18,28 @@ function Workspaces() {
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const workspaces = q.data?.filter((w) => w.name.toLowerCase().includes(search.toLowerCase())) ?? [];
+  const workspaces =
+    q.data?.filter((w) => w.name.toLowerCase().includes(search.toLowerCase())) ?? [];
   return (
     <div className="workbench-page workspace-index">
       <div className="page-heading">
         <div>
           <p className="eyebrow mb-2">Document analysis</p>
-          <h1>Workspaces</h1>
+          <h1 data-motion="heading">Workspaces</h1>
         </div>
         <span className="collection-count">{q.data?.length ?? 0} total</span>
       </div>
+      <div className="h-px bg-hairline" data-motion="trace" aria-hidden="true" />
       <div className="collection-toolbar">
         <span className="text-sm font-medium">All workspaces</span>
         <label className="search-field">
           <MagnifyingGlass size={16} aria-hidden="true" />
-          <input aria-label="Search workspaces" placeholder="Search workspaces" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <input
+            aria-label="Search workspaces"
+            placeholder="Search workspaces"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </label>
       </div>
       <div className="workspace-collection">
@@ -52,22 +59,30 @@ function Workspaces() {
               <tr>
                 <th>Workspace</th>
                 <th>Created</th>
-                <th><span className="sr-only">Open</span></th>
+                <th>
+                  <span className="sr-only">Open</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               {workspaces.map((w) => (
-                <tr key={w.id}>
+                <tr key={w.id} data-motion="row">
                   <td>
                     <div className="flex items-center gap-4">
-                      <span className="workspace-icon"><FolderSimple size={24} weight="regular" /></span>
+                      <span className="workspace-icon">
+                        <FolderSimple size={24} weight="regular" />
+                      </span>
                       <span className="min-w-0 break-words font-medium">{w.name}</span>
                     </div>
                   </td>
-                  <td className="workspace-date font-mono text-xs text-muted-foreground">{fmtDate(w.createdAt)}</td>
+                  <td className="workspace-date font-mono text-xs text-muted-foreground">
+                    {fmtDate(w.createdAt)}
+                  </td>
                   <td className="text-right">
                     <Button asChild variant="outline" size="sm">
-                      <Link to="/w/$workspaceId/documents" params={{ workspaceId: w.id }}>Open <ArrowRight /></Link>
+                      <Link to="/w/$workspaceId/documents" params={{ workspaceId: w.id }}>
+                        Open <ArrowRight />
+                      </Link>
                     </Button>
                   </td>
                 </tr>

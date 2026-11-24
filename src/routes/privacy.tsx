@@ -16,11 +16,26 @@ export const Route = createFileRoute("/privacy")({
 });
 
 const ITEMS = [
-  ["What we store", "The files you upload, the text and cells extracted from them, the links and conflicts found, and the review decisions you make."],
-  ["Sensitive content", "Project documents can include names, receipts and budgets. We treat every uploaded file as sensitive and do not use it to train models or share it outside your workspace."],
-  ["Who can see it", "Data is scoped to a workspace. Only its members can view or search its documents."],
-  ["Deleting your data", "You can delete any document or workspace yourself. Deletion removes the file, its passages and its search index entries."],
-  ["Contact", "Questions about your data can be sent to the workspace owner or to the DocTrace team."],
+  [
+    "What we store",
+    "The files you upload, the text and cells extracted from them, the links and conflicts found, and the review decisions you make.",
+  ],
+  [
+    "Sensitive content",
+    "Project documents can include names, receipts and budgets. We treat every uploaded file as sensitive and do not use it to train models or share it outside your workspace.",
+  ],
+  [
+    "Who can see it",
+    "Data is scoped to a workspace. Only its members can view or search its documents.",
+  ],
+  [
+    "Deleting your data",
+    "You can delete any document or workspace yourself. Deletion removes the file, its passages and its search index entries.",
+  ],
+  [
+    "Contact",
+    "Questions about your data can be sent to the workspace owner or to the DocTrace team.",
+  ],
 ];
 
 function Privacy() {
@@ -31,7 +46,10 @@ function Privacy() {
         {ITEMS.map(([h, b], i) => (
           <li key={h} className="grid grid-cols-[40px_1fr] gap-4">
             <span className="font-mono text-sm text-muted-foreground">{i + 1}.</span>
-            <div><h2 className="text-lg">{h}</h2><p className="mt-2 leading-relaxed text-muted-foreground">{b}</p></div>
+            <div>
+              <h2 className="text-lg">{h}</h2>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{b}</p>
+            </div>
           </li>
         ))}
       </ol>

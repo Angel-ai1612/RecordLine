@@ -3,7 +3,7 @@ import { useDocuments } from "@/api/hooks";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { SkeletonRows, ErrorState } from "./States";
 import { STATUS_LABEL } from "@/lib/format";
-import { motion } from "framer-motion";
+import { StatusTrace } from "@/animations/motion";
 export function WorkspaceEmpty({ title }: { title: string }) {
   const workspaceId = useWorkspaceId();
   const docs = useDocuments(workspaceId);
@@ -38,12 +38,7 @@ export function Pipeline() {
           <span className="font-mono text-xs text-warning">{STATUS_LABEL[d.status]}</span>
         </div>
       ))}
-      <motion.div
-        className="mt-2 h-0.5 bg-primary"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: [0.2, 0.8, 0.2] }}
-        transition={{ duration: 3, repeat: Infinity }}
-      />
+      <StatusTrace className="mt-2 h-0.5 bg-primary" />
     </div>
   );
 }
