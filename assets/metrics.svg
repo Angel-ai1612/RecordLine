@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="1200" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06001a"/>
+      <stop offset="50%" stop-color="#0d0221"/>
+      <stop offset="100%" stop-color="#06001a"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="160" fill="url(#bg)" rx="12"/>
+  <!-- Border -->
+  <rect x="1" y="1" width="1198" height="158" fill="none" stroke="#00fff2" stroke-width="1" rx="12" opacity="0.3">
+    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Metric 1: Relationship F1 -->
+  <g transform="translate(60, 25)">
+    <text x="0" y="18" font-family="monospace" font-size="12" fill="#00fff2" letter-spacing="1">🔗 RELATIONSHIP F1</text>
+    <rect x="0" y="28" width="160" height="8" rx="4" fill="#0a1a2a"/>
+    <rect x="0" y="28" width="0" height="8" rx="4" fill="#00fff2">
+      <animate attributeName="width" values="0;160" dur="2s" fill="freeze"/>
+    </rect>
+    <text x="0" y="58" font-family="'Arial Black', monospace" font-size="28" fill="#00fff2" font-weight="900" filter="url(#glow)">100%</text>
+    <text x="0" y="76" font-family="monospace" font-size="10" fill="#406080">PRECISION · RECALL · F1</text>
+    <text x="0" y="90" font-family="monospace" font-size="10" fill="#406080">DEV + HELD-OUT</text>
+    <!-- Animated dot -->
+    <circle cx="155" cy="32" r="4" fill="#00fff2">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Divider -->
+  <line x1="240" y1="20" x2="240" y2="140" stroke="#1a2a3a" stroke-width="1"/>
+
+  <!-- Metric 2: Conflict Detection -->
+  <g transform="translate(275, 25)">
+    <text x="0" y="18" font-family="monospace" font-size="12" fill="#ff2f86" letter-spacing="1">⚠️ CONFLICT DETECT</text>
+    <rect x="0" y="28" width="160" height="8" rx="4" fill="#1a0a14"/>
+    <rect x="0" y="28" width="0" height="8" rx="4" fill="#ff2f86">
+      <animate attributeName="width" values="0;160" dur="2s" begin="0.3s" fill="freeze"/>
+    </rect>
+    <text x="0" y="58" font-family="'Arial Black', monospace" font-size="28" fill="#ff2f86" font-weight="900" filter="url(#glow)">100%</text>
+    <text x="0" y="76" font-family="monospace" font-size="10" fill="#602040">PRECISION · RECALL</text>
+    <text x="0" y="90" font-family="monospace" font-size="10" fill="#602040">DEV + HELD-OUT</text>
+    <circle cx="155" cy="32" r="4" fill="#ff2f86">
+      <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Divider -->
+  <line x1="455" y1="20" x2="455" y2="140" stroke="#1a2a3a" stroke-width="1"/>
+
+  <!-- Metric 3: Timeline -->
+  <g transform="translate(490, 25)">
+    <text x="0" y="18" font-family="monospace" font-size="12" fill="#ffe600" letter-spacing="1">📅 TIMELINE EXACT</text>
+    <rect x="0" y="28" width="160" height="8" rx="4" fill="#1a1800"/>
+    <rect x="0" y="28" width="0" height="8" rx="4" fill="#ffe600">
+      <animate attributeName="width" values="0;160" dur="2s" begin="0.6s" fill="freeze"/>
+    </rect>
+    <text x="0" y="58" font-family="'Arial Black', monospace" font-size="28" fill="#ffe600" font-weight="900" filter="url(#glow)">100%</text>
+    <text x="0" y="76" font-family="monospace" font-size="10" fill="#606020">10/10 DEV · 6/6 HELD-OUT</text>
+    <text x="0" y="90" font-family="monospace" font-size="10" fill="#606020">EXACT DATE MATCH</text>
+    <circle cx="155" cy="32" r="4" fill="#ffe600">
+      <animate attributeName="opacity" values="1;0;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Divider -->
+  <line x1="670" y1="20" x2="670" y2="140" stroke="#1a2a3a" stroke-width="1"/>
+
+  <!-- Metric 4: Tests -->
+  <g transform="translate(705, 25)">
+    <text x="0" y="18" font-family="monospace" font-size="12" fill="#00ff88" letter-spacing="1">🧪 TEST SUITE</text>
+    <rect x="0" y="28" width="160" height="8" rx="4" fill="#001a0a"/>
+    <rect x="0" y="28" width="0" height="8" rx="4" fill="#00ff88">
+      <animate attributeName="width" values="0;160" dur="2s" begin="0.9s" fill="freeze"/>
+    </rect>
+    <text x="0" y="58" font-family="'Arial Black', monospace" font-size="28" fill="#00ff88" font-weight="900" filter="url(#glow)">42/42</text>
+    <text x="0" y="76" font-family="monospace" font-size="10" fill="#206040">BACKEND PYTEST</text>
+    <text x="0" y="90" font-family="monospace" font-size="10" fill="#206040">18/18 VITEST FRONTEND</text>
+    <circle cx="155" cy="32" r="4" fill="#00ff88">
+      <animate attributeName="opacity" values="0;1;0" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Divider -->
+  <line x1="885" y1="20" x2="885" y2="140" stroke="#1a2a3a" stroke-width="1"/>
+
+  <!-- Metric 5: Security -->
+  <g transform="translate(920, 25)">
+    <text x="0" y="18" font-family="monospace" font-size="12" fill="#7b2fff" letter-spacing="1">🛡️ SECURITY AUDIT</text>
+    <rect x="0" y="28" width="230" height="8" rx="4" fill="#0a001a"/>
+    <rect x="0" y="28" width="0" height="8" rx="4" fill="#7b2fff">
+      <animate attributeName="width" values="0;230" dur="2s" begin="1.2s" fill="freeze"/>
+    </rect>
+    <text x="0" y="58" font-family="'Arial Black', monospace" font-size="28" fill="#7b2fff" font-weight="900" filter="url(#glow)">PASS</text>
+    <text x="0" y="76" font-family="monospace" font-size="10" fill="#401880">0 CRITICAL · 0 HIGH OPEN</text>
+    <text x="0" y="90" font-family="monospace" font-size="10" fill="#401880">LOOPBACK · CORS · HEADERS</text>
+    <circle cx="225" cy="32" r="4" fill="#7b2fff">
+      <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

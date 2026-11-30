@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <defs>
+    <!-- Deep space background gradient -->
+    <radialGradient id="spaceBg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0d0221"/>
+      <stop offset="40%" stop-color="#06001a"/>
+      <stop offset="100%" stop-color="#000005"/>
+    </radialGradient>
+
+    <!-- Neon cyan gradient -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00fff2"/>
+      <stop offset="50%" stop-color="#00bfff"/>
+      <stop offset="100%" stop-color="#7b2fff"/>
+    </linearGradient>
+
+    <!-- Magenta gradient -->
+    <linearGradient id="magentaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff00aa"/>
+      <stop offset="50%" stop-color="#ff2f86"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+
+    <!-- Rainbow title gradient -->
+    <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#00fff2"><animate attributeName="stop-color" values="#00fff2;#ff00aa;#ffe600;#00fff2" dur="5s" repeatCount="indefinite"/></stop>
+      <stop offset="25%"  stop-color="#7b2fff"><animate attributeName="stop-color" values="#7b2fff;#00fff2;#ff00aa;#7b2fff" dur="5s" repeatCount="indefinite"/></stop>
+      <stop offset="50%"  stop-color="#ff2f86"><animate attributeName="stop-color" values="#ff2f86;#7b2fff;#00fff2;#ff2f86" dur="5s" repeatCount="indefinite"/></stop>
+      <stop offset="75%"  stop-color="#ffe600"><animate attributeName="stop-color" values="#ffe600;#ff2f86;#7b2fff;#ffe600" dur="5s" repeatCount="indefinite"/></stop>
+      <stop offset="100%" stop-color="#00fff2"><animate attributeName="stop-color" values="#00fff2;#ff00aa;#ffe600;#00fff2" dur="5s" repeatCount="indefinite"/></stop>
+    </linearGradient>
+
+    <!-- Glitch gradient -->
+    <linearGradient id="glitchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff003c"/>
+      <stop offset="100%" stop-color="#00fff2"/>
+    </linearGradient>
+
+    <!-- Heavy glow filter -->
+    <filter id="heavyGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur2"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="40" result="blur3"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Medium glow -->
+    <filter id="medGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Soft glow -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Glitch displacement -->
+    <filter id="glitch">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" values="0;0.08;0;0.04;0" dur="0.3s" begin="2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" values="0;6;0;4;0" dur="0.3s" begin="2s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
+
+    <!-- Clip paths -->
+    <clipPath id="svgClip"><rect width="1200" height="500"/></clipPath>
+  </defs>
+
+  <!-- Space background -->
+  <rect width="1200" height="500" fill="url(#spaceBg)"/>
+
+  <!-- ===== STAR FIELD ===== -->
+  <!-- Layer 1: tiny stars -->
+  <g opacity="0.6">
+    <circle cx="45" cy="23" r="0.8" fill="#fff"><animate attributeName="opacity" values="1;0.2;1" dur="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="123" cy="78" r="0.6" fill="#fff"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.7s" repeatCount="indefinite"/></circle>
+    <circle cx="234" cy="45" r="1" fill="#00fff2"><animate attributeName="opacity" values="1;0.1;1" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="312" cy="167" r="0.7" fill="#fff"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="456" cy="89" r="0.9" fill="#ff00aa"><animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="589" cy="34" r="0.6" fill="#fff"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="678" cy="123" r="1.1" fill="#ffe600"><animate attributeName="opacity" values="1;0.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="789" cy="56" r="0.7" fill="#fff"><animate attributeName="opacity" values="0.6;1;0.6" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="890" cy="90" r="0.8" fill="#7b2fff"><animate attributeName="opacity" values="1;0.2;1" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="978" cy="145" r="0.6" fill="#fff"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="1067" cy="67" r="1" fill="#00fff2"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1145" cy="34" r="0.7" fill="#fff"><animate attributeName="opacity" values="0.7;1;0.7" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="67" cy="189" r="0.9" fill="#fff"><animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="189" cy="223" r="0.6" fill="#ff2f86"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="345" cy="289" r="0.8" fill="#fff"><animate attributeName="opacity" values="1;0.5;1" dur="3.0s" repeatCount="indefinite"/></circle>
+    <circle cx="502" cy="334" r="0.7" fill="#fff"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.3s" repeatCount="indefinite"/></circle>
+    <circle cx="712" cy="412" r="1" fill="#00bfff"><animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="834" cy="378" r="0.6" fill="#fff"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="967" cy="445" r="0.8" fill="#fff"><animate attributeName="opacity" values="1;0.2;1" dur="3.3s" repeatCount="indefinite"/></circle>
+    <circle cx="1089" cy="390" r="0.9" fill="#ffe600"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="156" cy="456" r="0.7" fill="#fff"><animate attributeName="opacity" values="1;0.5;1" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="423" cy="467" r="0.6" fill="#7b2fff"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1023" cy="234" r="0.8" fill="#fff"><animate attributeName="opacity" values="1;0.3;1" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="890" cy="467" r="0.7" fill="#fff"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="478" r="1" fill="#00fff2"><animate attributeName="opacity" values="1;0.2;1" dur="2.1s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- ===== 3D PERSPECTIVE GRID ===== -->
+  <!-- Bottom horizon grid - creates 3D floor effect -->
+  <g opacity="0.25" clip-path="url(#svgClip)">
+    <!-- Vanishing point lines from center-bottom horizon -->
+    <line x1="600" y1="340" x2="0" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="120" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="240" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="360" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="480" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="600" y2="500" stroke="#00fff2" stroke-width="1.2">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="720" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="840" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="960" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="1080" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="600" y1="340" x2="1200" y2="500" stroke="#00fff2" stroke-width="0.8">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <!-- Horizontal cross-lines (depth) -->
+    <line x1="0" y1="380" x2="1200" y2="380" stroke="#7b2fff" stroke-width="0.8">
+      <animate attributeName="y1" values="380;500;380" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="380;500;380" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="410" x2="1200" y2="410" stroke="#7b2fff" stroke-width="0.8">
+      <animate attributeName="y1" values="410;500;410" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="410;500;410" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="435" x2="1200" y2="435" stroke="#7b2fff" stroke-width="0.8">
+      <animate attributeName="y1" values="435;500;435" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="435;500;435" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="455" x2="1200" y2="455" stroke="#7b2fff" stroke-width="0.8">
+      <animate attributeName="y1" values="455;500;455" dur="4s" begin="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="455;500;455" dur="4s" begin="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="4s" begin="2.4s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- ===== NEBULA CLOUDS ===== -->
+  <ellipse cx="200" cy="200" rx="180" ry="100" fill="#7b2fff" opacity="0.04">
+    <animate attributeName="rx" values="180;220;180" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.08;0.04" dur="12s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="1000" cy="150" rx="200" ry="120" fill="#00fff2" opacity="0.04">
+    <animate attributeName="rx" values="200;240;200" dur="15s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.07;0.04" dur="15s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="600" cy="400" rx="300" ry="80" fill="#ff00aa" opacity="0.05">
+    <animate attributeName="ry" values="80;110;80" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.05;0.09;0.05" dur="10s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- ===== CIRCUIT BOARD PATTERN LEFT ===== -->
+  <g opacity="0.18" transform="translate(20, 80)">
+    <rect x="0" y="0" width="80" height="2" fill="#00fff2">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="4s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="80" y="0" width="2" height="60" fill="#00fff2">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="4s" begin="0.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="60" y="60" width="22" height="2" fill="#00fff2">
+      <animate attributeName="opacity" values="0;0;0;1;0" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="60" cy="61" r="4" fill="none" stroke="#00fff2" stroke-width="1.5">
+      <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="0" y="120" width="50" height="2" fill="#7b2fff">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="5s" begin="1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="50" y="80" width="2" height="42" fill="#7b2fff">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="5s" begin="1.3s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="51" cy="80" r="3" fill="none" stroke="#7b2fff" stroke-width="1.5">
+      <animate attributeName="r" values="2;5;2" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="0" y="200" width="100" height="2" fill="#ff00aa">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="4.5s" begin="0.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="100" y="160" width="2" height="42" fill="#ff00aa">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="4.5s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="101" cy="160" r="4" fill="none" stroke="#ff00aa" stroke-width="1.5">
+      <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== CIRCUIT BOARD PATTERN RIGHT ===== -->
+  <g opacity="0.18" transform="translate(1080, 80)">
+    <rect x="20" y="0" width="80" height="2" fill="#00fff2">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="4s" begin="0.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="20" y="0" width="2" height="60" fill="#00fff2">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="20" cy="61" r="4" fill="none" stroke="#00fff2" stroke-width="1.5">
+      <animate attributeName="r" values="3;6;3" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="50" y="120" width="50" height="2" fill="#ffe600">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="5s" begin="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="50" y="80" width="2" height="42" fill="#ffe600">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="5s" begin="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="50" cy="80" r="3" fill="none" stroke="#ffe600" stroke-width="1.5">
+      <animate attributeName="r" values="2;5;2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="0" y="200" width="100" height="2" fill="#ff2f86">
+      <animate attributeName="opacity" values="0;1;1;1;0" dur="4s" begin="1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="160" width="2" height="42" fill="#ff2f86">
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="4s" begin="1.3s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="1" cy="160" r="4" fill="none" stroke="#ff2f86" stroke-width="1.5">
+      <animate attributeName="r" values="3;6;3" dur="1.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== DNA HELIX LEFT SIDE ===== -->
+  <g transform="translate(165, 60)" opacity="0.5">
+    <!-- Strand A points (sine wave) -->
+    <circle cx="0" cy="40" r="3" fill="#00fff2" filter="url(#softGlow)">
+      <animate attributeName="cy" values="40;10;40;70;40" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.3;1;0.3;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="80" r="3" fill="#7b2fff" filter="url(#softGlow)">
+      <animate attributeName="cy" values="80;50;80;110;80" dur="3s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.3;1;0.3;1" dur="3s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="120" r="3" fill="#ff00aa" filter="url(#softGlow)">
+      <animate attributeName="cy" values="120;90;120;150;120" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.3;1;0.3;1" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="160" r="3" fill="#00fff2" filter="url(#softGlow)">
+      <animate attributeName="cy" values="160;130;160;190;160" dur="3s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="200" r="3" fill="#7b2fff" filter="url(#softGlow)">
+      <animate attributeName="cy" values="200;170;200;230;200" dur="3s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="240" r="3" fill="#ff00aa" filter="url(#softGlow)">
+      <animate attributeName="cy" values="240;210;240;270;240" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== MAIN GLITCH TITLE ===== -->
+  <!-- Shadow layer 1 (red shift) -->
+  <text x="597" y="210" font-family="'Arial Black', 'Impact', sans-serif" font-size="100" font-weight="900"
+        text-anchor="middle" fill="#ff003c" opacity="0.5" filter="url(#glitch)" letter-spacing="6">
+    RECORDLINE
+  </text>
+  <!-- Shadow layer 2 (cyan shift) -->
+  <text x="603" y="208" font-family="'Arial Black', 'Impact', sans-serif" font-size="100" font-weight="900"
+        text-anchor="middle" fill="#00fff2" opacity="0.4" letter-spacing="6">
+    RECORDLINE
+    <animate attributeName="x" values="603;598;605;600;603" dur="0.5s" begin="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.8;0;0.4;0.4" dur="0.5s" begin="2s" repeatCount="indefinite"/>
+  </text>
+  <!-- Main title -->
+  <text x="600" y="210" font-family="'Arial Black', 'Impact', sans-serif" font-size="100" font-weight="900"
+        text-anchor="middle" fill="url(#rainbowGrad)" filter="url(#heavyGlow)" letter-spacing="6">
+    RECORDLINE
+    <animate attributeName="opacity" values="1;0.9;1;0.95;1" dur="3s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- ===== SUBTITLE WITH TYPEWRITER ===== -->
+  <text x="600" y="255" font-family="'Courier New', monospace" font-size="16" font-weight="600"
+        text-anchor="middle" fill="#a0cfff" letter-spacing="6" filter="url(#softGlow)">
+    EVIDENCE-FIRST  ·  DOCUMENT  INTELLIGENCE  ·  LOCAL  &amp;  PRIVATE
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="letter-spacing" values="6;8;6" dur="4s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- ===== ANIMATED HORIZONTAL RULE ===== -->
+  <!-- Left arm -->
+  <line x1="600" y1="275" x2="600" y2="275" stroke="url(#cyanGrad)" stroke-width="2">
+    <animate attributeName="x1" values="600;80" dur="1.5s" fill="freeze"/>
+  </line>
+  <!-- Right arm -->
+  <line x1="600" y1="275" x2="600" y2="275" stroke="url(#magentaGrad)" stroke-width="2">
+    <animate attributeName="x2" values="600;1120" dur="1.5s" fill="freeze"/>
+  </line>
+  <!-- Center diamond -->
+  <polygon points="600,268 607,275 600,282 593,275" fill="#ffe600" filter="url(#medGlow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 600 275" to="360 600 275" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- ===== FEATURE HEXAGONS ===== -->
+  <!-- Hex 1: OCR -->
+  <g transform="translate(145, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#00fff2" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="360 45 50" dur="20s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#00fff2" opacity="0.07">
+      <animate attributeName="opacity" values="0.05;0.14;0.05" dur="2.5s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#00fff2">🔍</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#00fff2" font-weight="bold">OCR</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#80e8ff">ENGINE</text>
+  </g>
+
+  <!-- Hex 2: Graph -->
+  <g transform="translate(295, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#7b2fff" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="-360 45 50" dur="25s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#7b2fff" opacity="0.07">
+      <animate attributeName="opacity" values="0.12;0.05;0.12" dur="3s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#b080ff">📊</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#b080ff" font-weight="bold">GRAPH</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#c8a8ff">ANALYSIS</text>
+  </g>
+
+  <!-- Hex 3: Conflicts -->
+  <g transform="translate(445, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#ff2f86" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="360 45 50" dur="18s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#ff2f86" opacity="0.07">
+      <animate attributeName="opacity" values="0.05;0.12;0.05" dur="2s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#ff80b8">⚡</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#ff80b8" font-weight="bold">CONFLICT</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#ffb0d0">DETECT</text>
+  </g>
+
+  <!-- Hex 4: Ask AI -->
+  <g transform="translate(610, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#ffe600" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="-360 45 50" dur="22s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#ffe600" opacity="0.07">
+      <animate attributeName="opacity" values="0.12;0.05;0.12" dur="2.8s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#ffe600">🤖</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffe600" font-weight="bold">AI ASK</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#fff080">GEMINI</text>
+  </g>
+
+  <!-- Hex 5: Timeline -->
+  <g transform="translate(760, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="360 45 50" dur="30s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#00ff88" opacity="0.07">
+      <animate attributeName="opacity" values="0.05;0.12;0.05" dur="3.5s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#00ff88">📅</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#00ff88" font-weight="bold">TIMELINE</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#80ffbb">EVENTS</text>
+  </g>
+
+  <!-- Hex 6: Local -->
+  <g transform="translate(910, 305)">
+    <polygon points="45,0 90,25 90,75 45,100 0,75 0,25" fill="none" stroke="#ff6b35" stroke-width="1.5" opacity="0.7">
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 45 50" to="-360 45 50" dur="17s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="45,10 80,30 80,70 45,90 10,70 10,30" fill="#ff6b35" opacity="0.07">
+      <animate attributeName="opacity" values="0.12;0.05;0.12" dur="2.3s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="45" y="42" text-anchor="middle" font-family="monospace" font-size="22" fill="#ff6b35">🛡️</text>
+    <text x="45" y="60" text-anchor="middle" font-family="monospace" font-size="10" fill="#ff6b35" font-weight="bold">100%</text>
+    <text x="45" y="73" text-anchor="middle" font-family="monospace" font-size="9" fill="#ffaa80">LOCAL</text>
+  </g>
+
+  <!-- ===== SCANNING LINE ===== -->
+  <rect x="0" y="-5" width="1200" height="3" fill="url(#cyanGrad)" opacity="0">
+    <animate attributeName="y" values="-5;505" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.4;0.4;0" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ===== CORNER TECH BRACKETS ===== -->
+  <g filter="url(#softGlow)">
+    <!-- TL -->
+    <path d="M15,50 L15,15 L60,15" fill="none" stroke="#00fff2" stroke-width="2.5" opacity="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="15" cy="15" r="4" fill="#00fff2">
+      <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- TR -->
+    <path d="M1185,50 L1185,15 L1140,15" fill="none" stroke="#00fff2" stroke-width="2.5" opacity="0.8">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="1185" cy="15" r="4" fill="#00fff2">
+      <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- BL -->
+    <path d="M15,450 L15,485 L60,485" fill="none" stroke="#ff2f86" stroke-width="2.5" opacity="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="15" cy="485" r="4" fill="#ff2f86">
+      <animate attributeName="r" values="3;5;3" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- BR -->
+    <path d="M1185,450 L1185,485 L1140,485" fill="none" stroke="#ff2f86" stroke-width="2.5" opacity="0.8">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="1185" cy="485" r="4" fill="#ff2f86">
+      <animate attributeName="r" values="3;5;3" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== DATA STREAM PARTICLES ===== -->
+  <!-- Left to right stream -->
+  <circle r="3" fill="#00fff2" opacity="0.9" filter="url(#softGlow)">
+    <animate attributeName="cx" values="0;1200" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="100;100" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="2" fill="#7b2fff" opacity="0.7" filter="url(#softGlow)">
+    <animate attributeName="cx" values="0;1200" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="104;104" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0.7;0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Right to left stream -->
+  <circle r="3" fill="#ff00aa" opacity="0.9" filter="url(#softGlow)">
+    <animate attributeName="cx" values="1200;0" dur="3.5s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="420;420" dur="3.5s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="3.5s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="2" fill="#ffe600" opacity="0.8" filter="url(#softGlow)">
+    <animate attributeName="cx" values="1200;0" dur="3.5s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="416;416" dur="3.5s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.8;0.8;0" dur="3.5s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ===== VERSION / BUILD INFO ===== -->
+  <text x="600" y="490" font-family="'Courier New', monospace" font-size="11" text-anchor="middle" fill="#405060" letter-spacing="2">
+    v1.0  ·  PYTHON 3.12  ·  REACT 18  ·  FASTAPI  ·  SQLITE WAL  ·  RAPIDOCR
+  </text>
+</svg>

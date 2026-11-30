@@ -1,129 +1,278 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="RECORDLINE Banner"/>
+<!-- ════════════════════════════════════════════════════════════
+     HERO BANNER — Full animated 3D grid, nebula, glitch title,
+     DNA helix, circuit board, star field, hexagon features
+     ════════════════════════════════════════════════════════════ -->
+<img src="assets/hero.svg" width="100%" alt="RECORDLINE — Document Intelligence Workbench"/>
 
 <br/>
 
-<!-- Animated typing SVG -->
+<!-- ══ ANIMATED TYPING HEADLINE ══ -->
 <a href="https://github.com/Angel-ai1612/RecordLine">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=800&color=00D4FF&center=true&vCenter=true&multiline=true&repeat=true&width=800&height=80&lines=🔍+Ingest+PDF,+DOCX,+XLSX,+PNG,+JPEG+documents;📊+Auto-link+related+files+via+graph+analysis;⚡+Ask+evidence-grounded+questions+with+AI;🛡️+100%+Local+%E2%80%94+No+cloud,+no+tracking" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=24&pause=600&color=00FFF2&center=true&vCenter=true&multiline=true&width=900&height=90&lines=⚡+Ingest+PDF+%7C+DOCX+%7C+XLSX+%7C+PNG+%7C+JPEG;🔗+Auto-detect+document+relationships+via+Graph;🛡️+100%25+Local+·+Zero+cloud+·+Zero+tracking;🤖+Ask+evidence-grounded+questions+with+AI;📅+Auto-build+a+dated+timeline+of+all+events" alt="Typing SVG"/>
 </a>
 
 <br/><br/>
 
-<!-- Animated badges row 1 -->
-<a href="#"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0d1117" alt="Python"/></a>
-<a href="#"><img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=0d1117" alt="FastAPI"/></a>
-<a href="#"><img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=0d1117" alt="React"/></a>
-<a href="#"><img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0d1117" alt="TypeScript"/></a>
-<a href="#"><img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=0d1117" alt="Vite"/></a>
+<!-- ══ BADGE ROW 1 — Tech Stack ══ -->
+<img src="https://img.shields.io/badge/Python-3.11_|_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=06001a" alt="Python"/>
+&nbsp;
+<img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=06001a" alt="FastAPI"/>
+&nbsp;
+<img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=06001a" alt="React"/>
+&nbsp;
+<img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=06001a" alt="TypeScript"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=06001a" alt="Vite"/>
+&nbsp;
+<img src="https://img.shields.io/badge/TanStack-Router-FF4154?style=for-the-badge&logo=reactquery&logoColor=white&labelColor=06001a" alt="TanStack"/>
 
-<br/>
+<br/><br/>
 
-<!-- Animated badges row 2 -->
-<a href="#"><img src="https://img.shields.io/badge/SQLite-WAL%20mode-003B57?style=for-the-badge&logo=sqlite&logoColor=white&labelColor=0d1117" alt="SQLite"/></a>
-<a href="#"><img src="https://img.shields.io/badge/RapidOCR-ONNX%20runtime-FF6B35?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNUwxMiAyeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=&labelColor=0d1117" alt="OCR"/></a>
-<a href="#"><img src="https://img.shields.io/badge/Gemini-Optional%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white&labelColor=0d1117" alt="Gemini"/></a>
-<a href="#"><img src="https://img.shields.io/badge/Tests-100%25%20Pass-00C851?style=for-the-badge&logo=pytest&logoColor=white&labelColor=0d1117" alt="Tests"/></a>
-<a href="#"><img src="https://img.shields.io/badge/Privacy-Local%20Only-7B2FFF?style=for-the-badge&logo=shield&logoColor=white&labelColor=0d1117" alt="Privacy"/></a>
+<!-- ══ BADGE ROW 2 — Status ══ -->
+<img src="https://img.shields.io/badge/Tests-42%2F42_Pass-00C851?style=for-the-badge&logo=pytest&logoColor=white&labelColor=06001a" alt="Tests"/>
+&nbsp;
+<img src="https://img.shields.io/badge/F1_Score-100%25-00FFF2?style=for-the-badge&logo=atom&logoColor=white&labelColor=06001a" alt="F1"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Security-PASS-7B2FFF?style=for-the-badge&logo=shield&logoColor=white&labelColor=06001a" alt="Security"/>
+&nbsp;
+<img src="https://img.shields.io/badge/Privacy-Local_Only-FF2F86?style=for-the-badge&logo=gnuprivacyguard&logoColor=white&labelColor=06001a" alt="Privacy"/>
+&nbsp;
+<img src="https://img.shields.io/badge/OCR-RapidOCR_ONNX-FF6B35?style=for-the-badge&logo=tensorflow&logoColor=white&labelColor=06001a" alt="OCR"/>
+&nbsp;
+<img src="https://img.shields.io/badge/AI-Gemini_Optional-4285F4?style=for-the-badge&logo=google&logoColor=white&labelColor=06001a" alt="Gemini"/>
+
+<br/><br/>
+
+<!-- ══ GITHUB LIVE STATS ══ -->
+<img src="https://img.shields.io/github/stars/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=06001a&color=FFE600" alt="Stars"/>
+&nbsp;
+<img src="https://img.shields.io/github/forks/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=06001a&color=00FFF2" alt="Forks"/>
+&nbsp;
+<img src="https://img.shields.io/github/last-commit/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=06001a&color=FF2F86" alt="Last Commit"/>
+&nbsp;
+<img src="https://img.shields.io/github/languages/top/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=06001a&color=7B2FFF" alt="Top Language"/>
 
 </div>
+
+<br/>
 
 ---
 
 <div align="center">
 
-## ✨ What is RECORDLINE?
+## `> WHAT IS RECORDLINE?`
 
 </div>
-
-> **RECORDLINE** is a **local, evidence-first document intelligence workbench** that ingests your files, understands their relationships, detects inconsistencies, builds a timeline, and answers your questions — all **without sending a byte to the cloud**.
-
-<br/>
 
 <div align="center">
-
-```
-╔═══════════════════════════════════════════════════════════════════════╗
-║                                                                       ║
-║   Upload Files  →  Extract Evidence  →  Link Docs  →  Ask Questions  ║
-║   PDF DOCX XLSX     Passages & Facts    Graph View     Cited Answers  ║
-║   PNG JPEG              OCR                                           ║
-║                                                                       ║
-╚═══════════════════════════════════════════════════════════════════════╝
-```
-
-</div>
-
----
-
-## 🌌 Feature Showcase
-
 <table>
 <tr>
-<td width="50%" valign="top">
+<td>
 
-### 📂 Smart Document Ingestion
 ```
-Supported formats:
-  ✅ PDF     → Block + page extraction
-  ✅ DOCX    → Paragraph + table rows
-  ✅ XLSX    → Row + cell data
-  ✅ PNG     → OCR + confidence score
-  ✅ JPEG    → OCR + confidence score
-
-Bounded child-process extraction
-Time-limited with kill switch
-25 MiB upload cap
-```
-
-</td>
-<td width="50%" valign="top">
-
-### 🔗 Graph Relationship Engine
-```
-Analysis pipeline:
-  ⚡ Entity overlap scoring
-  ⚡ TF-IDF semantic similarity
-  ⚡ Explicit cross-reference detection
-  ⚡ Temporal context matching
-  ⚡ Hybrid scoring (100% F1)
-
-Review: Confirm / Reject / Pending
-Rejected links excluded from clusters
+╔══════════════════════════════════════════════════════════════════╗
+║  RECORDLINE is a local, evidence-first document intelligence     ║
+║  workbench. Upload your files. It extracts every fact,          ║
+║  links related documents, flags contradictions, builds a        ║
+║  timeline, and answers questions — with citations you can       ║
+║  click open. Everything runs on YOUR machine. Nothing leaves.   ║
+╚══════════════════════════════════════════════════════════════════╝
 ```
 
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
+</table>
+</div>
 
-### ⚠️ Conflict Detection
+<br/>
+
+---
+
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+<br/>
+
+## `> SYSTEM STATUS`
+
+<div align="center">
+
+<img src="assets/metrics.svg" width="100%" alt="Live Metrics"/>
+
+</div>
+
+<br/>
+
+---
+
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+<br/>
+
+## `> ARCHITECTURE`
+
+<div align="center">
+
 ```
-Clustering algorithm:
-  🔴 Groups docs around shared facts
-  🔴 Flags value mismatches
-  🔴 Surfaces evidence passages
-  🔴 100% precision/recall on corpus
+                     ╔══════════════════════════════╗
+                     ║   YOUR BROWSER  :8080         ║
+                     ║  ┌────┬────┬────┬────┬────┐  ║
+                     ║  │Docs│Grph│Conf│Time│ Ask│  ║
+                     ║  └──┬─┴──┬─┴──┬─┴──┬─┴──┬─┘  ║
+                     ║     └────┴────┴────┴────┘      ║
+                     ║   src/api/hooks.ts ← one line  ║
+                     ╚══════════════╤═══════════════╝
+                                    │ HTTP REST
+                     ╔══════════════╧═══════════════╗
+                     ║   FASTAPI BACKEND  :8000      ║
+                     ║  ┌──────┐  ┌──────────────┐  ║
+                     ║  │Queue │→ │  2 Workers   │  ║
+                     ║  │      │  │  (child proc)│  ║
+                     ║  └──────┘  └──────┬───────┘  ║
+                     ║                   ↓           ║
+                     ║  ┌────────────────────────┐   ║
+                     ║  │  Analysis Engine        │   ║
+                     ║  │  Entity · TF-IDF · Ref  │   ║
+                     ║  │  Temporal · Conflict     │   ║
+                     ║  └──────────┬─────────────┘   ║
+                     ║             ↓                  ║
+                     ║  ┌──────────────────────────┐  ║
+                     ║  │  Ask Router (5 layers)   │  ║
+                     ║  │  Budget → Graph → Help   │  ║
+                     ║  │  → TF-IDF → Gemini opt.  │  ║
+                     ║  └──────────────────────────┘  ║
+                     ║  SQLite WAL  +  File Store      ║
+                     ╚═════════════════════════════╝
+```
 
-Human review required — the system
-never decides which value is correct.
+</div>
+
+---
+
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> FEATURE MATRIX`
+
+<table>
+<thead>
+<tr>
+<th>🔬 Module</th>
+<th>🚀 Capability</th>
+<th>🎯 Detail</th>
+<th>✅ Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>📄 Ingestion</b></td>
+<td>Multi-format upload</td>
+<td>PDF · DOCX · XLSX · PNG · JPEG — 25 MiB cap, streaming</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>🔍 Extraction</b></td>
+<td>Bounded child process</td>
+<td>PDF blocks/pages · DOCX paragraphs/tables · XLSX rows/cells</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>👁️ OCR</b></td>
+<td>RapidOCR ONNX</td>
+<td>Offline image text extraction with per-word confidence scores</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>🕸️ Graph</b></td>
+<td>Relationship engine</td>
+<td>Entity overlap + TF-IDF + explicit ref + temporal → 100% F1</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>⚔️ Conflicts</b></td>
+<td>Fact clustering</td>
+<td>Groups docs by shared facts, flags value mismatches → 100%</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>📅 Timeline</b></td>
+<td>Chronological view</td>
+<td>Extracts + normalizes all dated events → 100% exact accuracy</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>💬 Ask</b></td>
+<td>5-layer Q&A router</td>
+<td>Budget/Graph/Help/TF-IDF/Gemini — cited, evidence-grounded</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>📋 Audit</b></td>
+<td>Review history</td>
+<td>All confirm/reject actions logged, reviewable, filterable</td>
+<td><code>🟢 LIVE</code></td>
+</tr>
+<tr>
+<td><b>🤖 Gemini AI</b></td>
+<td>Optional LLM assist</td>
+<td>Free-tier, local-only config, 5-call fuse, JSON-cited output</td>
+<td><code>🟡 OPT-IN</code></td>
+</tr>
+</tbody>
+</table>
+
+---
+
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> QUICK START`
+
+<div align="center">
+<img src="assets/terminal.svg" width="100%" alt="Terminal output"/>
+</div>
+
+<br/>
+
+### ⚡ One-command launch
+
+```powershell
+# Full setup (first time only)
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+npm install
+Copy-Item .env.example .env.local
+
+# 🚀 Launch everything
+npm run dev:all
+```
+
+> Both backend (`127.0.0.1:8000`) and frontend (`127.0.0.1:8080`) launch in one terminal.
+> `Ctrl+C` stops both. The combined runner refuses Python versions outside 3.11–3.12.
+
+---
+
+### 🔧 Separate terminals (more control)
+
+<table>
+<tr>
+<td width="50%">
+
+**Terminal 1 — Backend**
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn `
+  backend.app.main:app `
+  --host 127.0.0.1 `
+  --port 8000
 ```
 
 </td>
-<td width="50%" valign="top">
+<td width="50%">
 
-### 💬 Evidence-Grounded Ask
+**Terminal 2 — Frontend**
+```powershell
+npm run dev -- --host 127.0.0.1
 ```
-Answer routing:
-  1️⃣  Budget/deadline → deterministic
-  2️⃣  Graph questions → relationship rows
-  3️⃣  Help questions  → product guide
-  4️⃣  Generic         → TF-IDF retrieval
-  5️⃣  Optional        → Gemini (cited)
-
-Citations open the source passage.
-```
+Then open → **http://127.0.0.1:8080**
 
 </td>
 </tr>
@@ -131,297 +280,273 @@ Citations open the source passage.
 
 ---
 
-## 🚀 Architecture at a Glance
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> WORKSPACE VIEWS`
 
 <div align="center">
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        BROWSER (React + TanStack)               │
-│                                                                 │
-│  ┌─────────┐  ┌───────┐  ┌──────────┐  ┌────────┐  ┌───────┐  │
-│  │Documents│  │ Graph │  │Conflicts │  │Timeline│  │  Ask  │  │
-│  └────┬────┘  └───┬───┘  └────┬─────┘  └───┬────┘  └───┬───┘  │
-│       └───────────┴───────────┴─────────────┴───────────┘      │
-│                               │                                 │
-│                    src/api/hooks.ts  ←  one boundary            │
-└───────────────────────────────┼─────────────────────────────────┘
-                                │ HTTP  127.0.0.1:8000
-┌───────────────────────────────┼─────────────────────────────────┐
-│                     FastAPI Backend                             │
-│                                                                 │
-│  ┌────────┐  ┌──────────┐  ┌─────────┐  ┌────────────────────┐ │
-│  │ Upload │  │Extraction│  │Analysis │  │   Ask Engine       │ │
-│  │ Queue  │→ │ Workers  │→ │ Engine  │→ │  (5 routing layers)│ │
-│  └────────┘  └──────────┘  └─────────┘  └────────────────────┘ │
-│                                │                                │
-│                     SQLite (WAL) + Files                        │
-└─────────────────────────────────────────────────────────────────┘
-```
+| View | Icon | What it does |
+|:----:|:----:|:-------------|
+| **Documents** | 📄 | Upload files, track processing, browse extracted passages & facts |
+| **Graph** | 🕸️ | Interactive force-directed network of all document relationships |
+| **Conflicts** | ⚔️ | Evidence-clustered contradictions — confirm, reject, audit |
+| **Timeline** | 📅 | All dated events across all documents in one chronological view |
+| **Ask** | 💬 | Type a question → get a cited answer backed by source passages |
+| **Audit** | 📋 | Full review history with timestamps, decisions, and evidence |
 
 </div>
 
 ---
 
-## 📊 Performance Metrics
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> OPTIONAL GEMINI AI MODE`
 
 <div align="center">
 
-| Metric | Development Set | Held-Out Set |
-|:------:|:---------------:|:------------:|
-| 🔗 Relationship Precision | **100%** | **100%** |
-| 🔗 Relationship Recall | **100%** | **100%** |
-| 🔗 Relationship F1 | **100%** | **100%** |
-| ⚠️ Conflict Precision | **100%** | **100%** |
-| ⚠️ Conflict Recall | **100%** | **100%** |
-| 📅 Timeline Accuracy | **100%** (10/10) | **100%** (6/6) |
-| 🔢 Fact Extraction | **100%** (12/12) | **100%** |
-| 💡 Evidence Accuracy | **100%** (12/12) | **100%** (4/4) |
-
-> ⚠️ Figures from a generated corpus — regression evidence only, not general accuracy claims.
+```
+┌─────────────────────────────────────────────────────────┐
+│  DISABLED BY DEFAULT. Opt in with a backend-only key.   │
+└─────────────────────────────────────────────────────────┘
+```
 
 </div>
 
----
-
-## ⚙️ Requirements
-
-<div align="center">
-
-| Requirement | Version |
-|:-----------:|:-------:|
-| 🪟 Windows PowerShell | Any modern |
-| 🐍 Python | 3.11 or 3.12 |
-| 📦 Node.js + npm | 18+ |
-| 💾 Free Disk Space | ~1 GB |
-
-</div>
-
----
-
-## 🛠️ First-Time Setup
-
 ```powershell
-# 1. Create Python virtual environment
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-
-# 2. Install frontend dependencies
-npm install
-
-# 3. Configure environment
-Copy-Item .env.example .env.local
-
-# 4. Generate deterministic test corpus (optional)
-.\.venv\Scripts\python.exe backend\tests\make_test_data.py
-```
-
----
-
-## ▶️ Running RECORDLINE
-
-### ⚡ One Command (Recommended)
-
-```powershell
-npm run dev:all
-```
-
-> Launches backend on `127.0.0.1:8000` and frontend on `127.0.0.1:8080` simultaneously.
-> Press `Ctrl+C` to stop both.
-
-### 🔧 Separate Terminals
-
-**Terminal 1 — Backend:**
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
-```
-
-**Terminal 2 — Frontend:**
-```powershell
-npm run dev -- --host 127.0.0.1
-```
-
-Then open **http://127.0.0.1:8080** in your browser.
-
----
-
-## 🤖 Optional: Gemini AI Mode
-
-> Disabled by default. Enables richer Ask answers for generic questions.
-
-```powershell
-# 1. Create local backend credentials (never commit this file)
+# 1. Create local credentials file (git-ignored, never committed)
 Copy-Item backend\.env.example backend\.env.local
+
+# 2. Edit it
 notepad backend\.env.local
 ```
 
-Set in `backend/.env.local`:
 ```env
 DOCTRACE_GEMINI_ENABLED=true
-GEMINI_API_KEY=your-key-here
+GEMINI_API_KEY=your-free-tier-key-here
 DOCTRACE_GEMINI_MAX_CALLS=5
 ```
 
-**Safety controls:**
-- 🔒 Key stays in `backend/.env.local` (git-ignored)
-- 🧱 Max 5 provider attempts per process lifetime
-- 📤 Sends only: question + top 3 retrieved passages
-- ⛔ Falls back to local answer on any failure
-- 🔄 Deterministic budget/deadline answers remain local always
+**Built-in safety controls:**
+
+| Control | Value |
+|:--------|:------|
+| 🔒 Key location | `backend/.env.local` — git-ignored, never in frontend |
+| 🧱 Process fuse | Max **5** provider attempts, then local fallback forever |
+| 📤 Data sent | Question + top **3** retrieved passages only |
+| ⛔ On any failure | Falls back silently to local TF-IDF answer |
+| 🤖 Model | `gemini-3.5-flash-lite` — no Search, no tools |
+| 📡 Deterministic paths | Budget/deadline answers always stay **local** |
 
 ---
 
-## 🧪 Tests & Evaluation
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> PERFORMANCE & EVALUATION`
+
+<div align="center">
+
+```
+  Relationship F1    ████████████████████  100%  dev + held-out
+  Conflict Precision ████████████████████  100%  dev + held-out
+  Conflict Recall    ████████████████████  100%  dev + held-out
+  Timeline Accuracy  ████████████████████  100%  10/10 · 6/6
+  Evidence Accuracy  ████████████████████  100%  12/12 · 4/4
+  Fact Extraction    ████████████████████  100%  dev labelled
+  Backend Tests      ████████████████████  42/42 pytest
+  Frontend Tests     ████████████████████  18/18 vitest
+  Vuln Audit         ████████████████████  0 npm vulnerabilities
+  Security Review    ████████████████████  0 Critical · 0 High open
+```
+
+> ⚠️ Figures from a generated corpus — regression evidence only, not general accuracy claims.
+> See [evaluation_report.md](evaluation_report.md) for denominators, definitions, and active modes.
+
+</div>
 
 ```powershell
-# Backend tests
-.\.venv\Scripts\python.exe -m pytest -q backend\tests
-
-# Frontend tests
-npm test
-
-# Production build check
-npm run build
-
-# Full evaluation report
-.\.venv\Scripts\python.exe backend\evaluate.py
-
-# Health check
-Invoke-RestMethod http://127.0.0.1:8000/health
+# Run the full evaluation yourself
+.\.venv\Scripts\python.exe -m pytest -q backend\tests   # 42 backend tests
+npm test                                                  # 18 frontend tests
+npm run build                                             # production build check
+.\.venv\Scripts\python.exe backend\evaluate.py           # full eval report
+Invoke-RestMethod http://127.0.0.1:8000/health           # live health check
 ```
 
 ---
 
-## ⚙️ Configuration Reference
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `VITE_API_BASE_URL` | *(unset)* | Frontend API — set to `http://127.0.0.1:8000` for live backend |
+## `> CONFIGURATION REFERENCE`
+
+<details>
+<summary><b>🔧 Click to expand all environment variables</b></summary>
+
+<br/>
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `VITE_API_BASE_URL` | *(unset)* | Frontend API — set `http://127.0.0.1:8000` for live backend |
 | `DOCTRACE_DATABASE_URL` | `sqlite:///backend/data/doctrace.db` | SQLAlchemy database URL |
-| `DOCTRACE_FILES_DIR` | `backend/data/files` | Uploaded document storage |
-| `DOCTRACE_MAX_UPLOAD_BYTES` | `26214400` (25 MiB) | Upload size cap |
-| `DOCTRACE_WORKERS` | `2` | Background extraction workers (1–4) |
-| `DOCTRACE_MAX_PENDING_JOBS` | `8` | Queue capacity (1–64) |
+| `DOCTRACE_FILES_DIR` | `backend/data/files` | Uploaded document storage directory |
+| `DOCTRACE_MAX_UPLOAD_BYTES` | `26214400` (25 MiB) | Per-file upload size cap |
+| `DOCTRACE_WORKERS` | `2` | Background extraction workers (clamped 1–4) |
+| `DOCTRACE_MAX_PENDING_JOBS` | `8` | Pending queue capacity (clamped 1–64) |
 | `DOCTRACE_EXTRACTION_TIMEOUT_SECONDS` | `120` | Per-document extraction timeout |
-| `DOCTRACE_CORS_ORIGINS` | localhost 5173 & 8080 | Allowed Vite origins |
-| `DOCTRACE_SIMILARITY_MODE` | `tfidf` | Similarity algorithm |
+| `DOCTRACE_CORS_ORIGINS` | localhost 5173 & 8080 | Exact allowed Vite origins |
+| `DOCTRACE_SIMILARITY_MODE` | `tfidf` | Similarity algorithm mode |
+| `SEED_DEFAULT_WORKSPACE` | *(unset)* | Optional idempotent default workspace ID |
+| `DOCTRACE_TEST_FONT` | auto-detected | Test generator TrueType font for rupee glyph |
 | `GEMINI_API_KEY` | *(unset)* | Backend-only optional Gemini key |
+| `DOCTRACE_GEMINI_ENABLED` | `false` | Must be `true` to enable Gemini |
 | `DOCTRACE_GEMINI_MAX_CALLS` | `5` | Per-process Gemini attempt ceiling |
+
+</details>
 
 ---
 
-## 📁 Project Structure
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> PROJECT STRUCTURE`
 
 ```
 RecordLine/
-├── 📂 backend/
-│   ├── 📂 app/
-│   │   ├── 🐍 main.py        — FastAPI routes
-│   │   ├── 🐍 analysis.py    — Relationship & conflict engine
-│   │   ├── 🐍 extraction.py  — Document parsers + OCR
-│   │   ├── 🐍 gemini.py      — Optional AI adapter
-│   │   ├── 🐍 models.py      — SQLAlchemy ORM
-│   │   ├── 🐍 schemas.py     — Pydantic API contracts
-│   │   └── 🐍 processing.py  — Upload + worker queue
-│   └── 📂 tests/             — Pytest suite (42 tests)
-├── 📂 src/
-│   ├── 📂 api/
-│   │   ├── 📄 hooks.ts        — All data hooks (single boundary)
-│   │   ├── 📄 client.ts       — Mock/HTTP switch
-│   │   └── 📄 mockApi.ts      — Demo data
-│   ├── 📂 routes/             — TanStack Router pages
-│   ├── 📂 components/         — React components
-│   └── 📄 styles.css          — Shared workbench styles
-├── 📂 docs/                   — Architecture, security, deploy docs
-├── 📄 package.json
-├── 📄 vite.config.ts
-└── 📄 README.md
+│
+├── 🎨 assets/                    ← Animated SVG assets for this README
+│   ├── hero.svg                  ← 3D grid · nebula · glitch title · hexagons
+│   ├── metrics.svg               ← Live metrics dashboard
+│   ├── terminal.svg              ← Animated terminal output
+│   └── divider.svg               ← Animated section dividers
+│
+├── 🐍 backend/
+│   ├── app/
+│   │   ├── main.py               ← FastAPI routes (all 30+ endpoints)
+│   │   ├── analysis.py           ← Relationship + conflict engine
+│   │   ├── extraction.py         ← PDF/DOCX/XLSX/image parsers + OCR
+│   │   ├── gemini.py             ← Optional Gemini adapter (5-call fuse)
+│   │   ├── models.py             ← SQLAlchemy ORM models
+│   │   ├── schemas.py            ← Pydantic API contracts
+│   │   ├── processing.py         ← Upload queue + background workers
+│   │   ├── config.py             ← Settings from env
+│   │   └── database.py           ← SQLite WAL session factory
+│   ├── tests/                    ← 42 pytest tests
+│   │   ├── make_test_data.py     ← Deterministic corpus generator
+│   │   └── data/                 ← Generated test fixtures
+│   ├── requirements.txt
+│   ├── evaluate.py               ← Full evaluation script
+│   └── smoke.py                  ← End-to-end API smoke test
+│
+├── ⚛️ src/
+│   ├── api/
+│   │   ├── hooks.ts              ← ALL data hooks (single API boundary)
+│   │   ├── client.ts             ← Mock/HTTP toggle
+│   │   ├── mockApi.ts            ← Demo data (imports mockData only)
+│   │   └── types.ts              ← Shared TypeScript types
+│   ├── routes/                   ← TanStack Router page components
+│   ├── components/               ← React UI components
+│   │   └── ui/                   ← shadcn/ui primitives
+│   ├── animations/               ← Anime.js motion helpers
+│   ├── hooks/                    ← Custom React hooks
+│   ├── lib/                      ← Utilities, formatting, validation
+│   └── styles.css                ← Shared workbench presentation styles
+│
+├── 📚 docs/
+│   ├── RECORDLINE.md             ← Full technical documentation
+│   ├── deploy.md                 ← Deployment, backup, restore, rollback
+│   ├── security-review.md        ← Security audit findings
+│   ├── privacy-notes.md          ← Privacy obligations
+│   ├── a11y-perf-review.md       ← Accessibility & performance review
+│   └── Images/                   ← Screenshots for documentation
+│
+├── ARCHITECTURE.md               ← Architecture decision records
+├── package.json
+├── vite.config.ts
+└── README.md                     ← You are here
 ```
 
 ---
 
-## 🛡️ Security & Privacy
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+
+## `> SECURITY & PRIVACY`
 
 <div align="center">
 
-| Property | Status |
-|:--------:|:------:|
-| 🌐 Network binding | Loopback only (`127.0.0.1`) |
-| 🔐 Authentication | None (single-user local tool) |
-| 📡 External calls | None (Gemini is opt-in only) |
-| 🗄️ Data storage | Local SQLite + local filesystem |
-| 🔑 Secret handling | `.env.local` files, git-ignored |
-| 🧹 CORS | Exact allowlist, no credentials |
-| 📄 Security headers | `nosniff`, `DENY`, `no-store` |
+| Property | 🟢 Safe | Detail |
+|:--------:|:-------:|:-------|
+| 🌐 Network binding | ✅ | Loopback only — `127.0.0.1`, never `0.0.0.0` |
+| 🔑 Authentication | ✅ | Single-user local tool — no auth needed |
+| 📡 External calls | ✅ | None unless Gemini explicitly enabled |
+| 🗄️ Storage | ✅ | Local SQLite WAL + local filesystem |
+| 🔐 Secrets | ✅ | `.env.local` files, git-ignored, never in `VITE_*` |
+| 🛡️ CORS | ✅ | Exact allowlist, no credentials forwarded |
+| 📋 Security headers | ✅ | `nosniff` · `X-Frame-Options: DENY` · `no-store` |
+| 🧹 Upload limits | ✅ | 25 MiB cap, type-checked, bounded child-process |
 
 </div>
 
-> ⚠️ **Do not** expose RECORDLINE via `0.0.0.0`, a reverse proxy, port forwarding, or tunnel.
+> ⚠️ **Never** expose RECORDLINE via `0.0.0.0`, a reverse proxy, port forwarding, or tunnel.
 > Obtain qualified security/privacy/legal review before any regulated or commercial use.
+> Gemini mode creates an external data boundary — the question and retrieved excerpts leave the device.
 
 ---
 
-## 🗺️ Workspace Views
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 
-<div align="center">
+## `> DATA & BACKUP`
 
-| View | Purpose |
-|:----:|:--------|
-| 📄 **Documents** | Upload, process, and browse extracted passages |
-| 🕸️ **Graph** | Interactive relationship network between files |
-| ⚔️ **Conflicts** | Grouped inconsistencies with evidence clusters |
-| 📅 **Timeline** | Chronological view of all dated events |
-| 💬 **Ask** | Evidence-grounded Q&A with cited passages |
-| 📋 **Audit** | Full history of review actions |
-
-</div>
-
----
-
-## 🔄 Data Backup
-
-SQLite WAL sidecars (`doctrace.db`, `.db-shm`, `.db-wal`) and `backend/data/files/` form **one consistency unit**.
+SQLite WAL sidecars (`doctrace.db`, `.db-shm`, `.db-wal`) and `backend/data/files/` form **one consistency unit**. Always stop the backend before copying.
 
 ```powershell
-# Stop backend before backup
-# Then copy entire backend/data/ directory
+# Stop backend first, then:
+xcopy /E /I backend\data backup\doctrace-$(Get-Date -Format "yyyyMMdd")
 ```
 
-See [`docs/deploy.md`](docs/deploy.md) for safe backup, restore, and rollback procedures.
+See [`docs/deploy.md`](docs/deploy.md) for safe backup, restore, WAL checkpoint, and rollback procedures.
 
 ---
 
-## 📚 Documentation
+<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 
-| Document | Contents |
-|----------|----------|
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Architecture decisions & rationale |
-| [`docs/RECORDLINE.md`](docs/RECORDLINE.md) | Full technical documentation |
-| [`docs/deploy.md`](docs/deploy.md) | Deployment, backup & restore |
-| [`docs/security-review.md`](docs/security-review.md) | Security review findings |
-| [`docs/privacy-notes.md`](docs/privacy-notes.md) | Privacy obligations |
-| [`evaluation_report.md`](evaluation_report.md) | Metric definitions & results |
+## `> DOCUMENTATION`
+
+<div align="center">
+
+| 📄 Document | 📌 Contents |
+|:------------|:-----------|
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Architecture decisions, rationale, ADRs |
+| [`docs/RECORDLINE.md`](docs/RECORDLINE.md) | Full technical spec, UML, API, data model |
+| [`docs/deploy.md`](docs/deploy.md) | Deployment, backup, restore, health check |
+| [`docs/security-review.md`](docs/security-review.md) | Security audit — findings & mitigations |
+| [`docs/privacy-notes.md`](docs/privacy-notes.md) | Privacy obligations & data flow |
+| [`docs/a11y-perf-review.md`](docs/a11y-perf-review.md) | Accessibility & performance audit |
+| [`evaluation_report.md`](evaluation_report.md) | Metric definitions, results, denominators |
+| [`TASKS.md`](TASKS.md) | Current task backlog & roadmap |
+
+</div>
 
 ---
 
 <div align="center">
 
----
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&pause=1000&color=7B2FFF&center=true&vCenter=true&width=600&lines=Built+with+%E2%9D%A4%EF%B8%8F+for+document+intelligence;Local+%E2%80%A2+Private+%E2%80%A2+Evidence-first;No+cloud.+No+tracking.+Just+answers." alt="Footer typing"/>
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 <br/>
 
-**⭐ Star this repo if RECORDLINE helps you make sense of your documents!**
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&pause=800&color=7B2FFF&center=true&vCenter=true&width=700&height=60&lines=Built+for+evidence.+Designed+for+trust.;Local+·+Private+·+Evidence-first+·+No+cloud;Every+answer+comes+with+a+source+you+can+verify." alt="Footer"/>
 
 <br/>
 
-![GitHub stars](https://img.shields.io/github/stars/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=0d1117&color=7b2fff)
-![GitHub forks](https://img.shields.io/github/forks/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=0d1117&color=00d4ff)
-![GitHub issues](https://img.shields.io/github/issues/Angel-ai1612/RecordLine?style=for-the-badge&logo=github&labelColor=0d1117&color=ff2f86)
+**⭐ Star this repo if RECORDLINE makes sense of your documents!**
 
 <br/>
 
-*RECORDLINE is connected to [Lovable](https://lovable.dev). Never force-push or rebase published commits.*
+<img src="https://img.shields.io/github/stars/Angel-ai1612/RecordLine?style=social" alt="Stars"/>
+&nbsp;&nbsp;
+<img src="https://img.shields.io/github/watchers/Angel-ai1612/RecordLine?style=social" alt="Watchers"/>
+
+<br/><br/>
+
+<sub>RECORDLINE is connected to <a href="https://lovable.dev">Lovable</a>. Never force-push, rebase, amend, or squash published commits — use forward commits or reverts.</sub>
 
 </div>
